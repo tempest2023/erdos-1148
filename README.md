@@ -2,7 +2,7 @@
 
 Every sufficiently large integer $n$ can be written as $n=x^2+y^2-z^2$ for integers $x,y,z$ with $x^2,y^2,z^2\le n$. The proof gives no explicit threshold.
 
-Read the Chinese paper [as a PDF](output/pdf/paper.pdf), [in Markdown](paper.md), or [in LaTeX](paper.tex). The [formal statement](Erdos1148.lean) defines the three bounds using their maximum. The final theorem is [`Erdos1148.erdos1148`](Erdos1148Proof.lean).
+Read the [paper (PDF)](output/pdf/paper.pdf) or its [LaTeX source](paper.tex). The [formal statement](Erdos1148.lean) defines the three bounds using their maximum. The final theorem is [`Erdos1148.erdos1148`](Erdos1148Proof.lean).
 
 ## Check the Lean proof
 
@@ -17,4 +17,4 @@ The first command fetches the compiled libraries used by this proof. Once the de
 
 ## Build the paper
 
-With XeLaTeX, the ctex package and Fandol fonts installed, run `xelatex -halt-on-error paper.tex` twice from the repository root to generate `paper.pdf`. The scripts [window_scan.py](window_scan.py) and [cf_scan.py](cf_scan.py) reproduce the finite enumerations described in the paper.
+With XeLaTeX and the packages listed in the preamble installed, run `xelatex -halt-on-error paper.tex` twice from the repository root to generate `paper.pdf`. The scripts [window_scan.py](window_scan.py) and [cf_scan.py](cf_scan.py) reproduce the finite enumerations described in the paper.
