@@ -1,18 +1,18 @@
 # Bounded Representations by Three Signed Squares and the Continued Fractions of Real Quadratic Forms
 
 Tao REN  
-AI Research, Rein Protocol Foundation  
+AI Researcher<br>
 tempest.ren@rein-protocol.org
 
 ## Abstract
 
-We give a continued-fraction proof of Erdős Problem 1148. For every sufficiently large squarefree $d\equiv2,3\pmod4$, at least one reduced cycle of discriminant $4d$ contains two consecutive partial quotients equal to one. Such a cycle yields a bounded representation of $d$. If all cycles avoid this word, a covering estimate and a count of pairs at fixed mixed trace give $R(d)\ll d^{1/2-\delta}$ for the total number of reduced states and an absolute $\delta>0$. Congruence roots and a lower bound for quadratic character values at one give $R(d)\gg_\epsilon d^{1/2-\epsilon}$. A separate construction for fixed square classes extends the result to all sufficiently large integers. The proof is formalized in Lean and uses no equidistribution theorem.
+We prove that every sufficiently large integer $n$ admits integers $x,y,z$ with $n=x^2+y^2-z^2$ and $\max(x^2,y^2,z^2)\le n$, as asked in Erdős Problem 1148. For every sufficiently large squarefree $d\equiv2,3\pmod4$, at least one reduced cycle of discriminant $4d$ contains two consecutive partial quotients equal to one. Such a cycle yields a bounded representation of $d$. Let $R(d)$ count all reduced states of discriminant $4d$. If every cycle avoids adjacent ones, a covering estimate and a count of pairs at fixed mixed trace give $R(d)\ll d^{1/2-\delta}$ for an absolute $\delta>0$. For every fixed $\epsilon>0$, congruence roots and a lower bound for quadratic character values at one give $R(d)\gg_\epsilon d^{1/2-\epsilon}$. A separate construction for fixed square classes extends the result to all sufficiently large integers. The proof is formalized in Lean and uses no equidistribution theorem.
 
 ## Introduction
 
 Chojecki [Ch] proved that every sufficiently large integer $n$ has a representation $n=x^2+y^2-z^2$ with all three squares at most $n$. For nonsquare $n$, he applies the Duke equidistribution theorem in the form of Einsiedler, Lindenstrauss, Michel and Venkatesh [ELMV] to primitive forms of discriminant $4n$. An integral point in a suitable open set, followed by a parity correction, gives the three integers. An unconditional Lean proof using packet entropy and full support is also available [Lean].
 
-Our argument starts from the period of a reduced quadratic irrational. Theorem 21 asserts that, for each sufficiently large squarefree $d\equiv2,3\pmod4$, some reduced cycle of discriminant $4d$ contains the word $(1,1)$. A hit supplies the required parity in one of three successive states (Section 16). To force a hit, we count all reduced states at the same discriminant twice. Avoidance restricts both continued-fraction endpoints, and counting close pairs by their mixed trace bounds the number of states that can fit in the surviving boxes. Counting roots of quadratic congruences gives a larger lower bound. Sections 17–20 carry out this comparison; Sections 8–9 handle the small squarefree kernels and their square multiples.
+Our argument starts from the period of a reduced quadratic irrational. We prove that, for each sufficiently large squarefree $d\equiv2,3\pmod4$, some reduced cycle of discriminant $4d$ contains two consecutive digits equal to one. When these digits occur, one of three successive states gives the parity needed to construct integers $x,y,z$ (Section 16). To force a hit, we count all reduced states at the same discriminant twice. Avoidance restricts both continued-fraction endpoints, and counting close pairs by their mixed trace bounds the number of states that can fit in the surviving boxes. Counting roots of quadratic congruences gives a larger lower bound. Section 17 proves the two bounds and deduces the representation theorem. Sections 18–20 give the discrete and analytic estimates used in Lean. Sections 8–9 explain how scaling and a separate construction for each small squarefree kernel extend the result to all sufficiently large integers.
 
 The qualitative word hit itself also follows from [ELMV, Theorem 2.3 and the deduction immediately following it]. On the surface of forms of discriminant one, take a small relatively compact open neighborhood of $(X^2-XY-Y^2)/\sqrt5$. Its roots satisfy $-1<\alpha<0$ and $3/2<\beta<2$ throughout a sufficiently small neighborhood, with positive leading coefficient. These strict inequalities give reduction and force the first two regular continued-fraction digits of $\beta$ to be one: $1<1/(\beta-1)<2$. The normalized primitive forms of discriminant $4d$ eventually meet this neighborhood. Scaling preserves the roots, and the middle coefficient of the integral form is even since its discriminant is divisible by four. This gives precisely a state in the family of Section 16. The argument explains what equidistribution already implies; the proof below obtains the hit directly. Its fixed-trace count is related to the pair-counting basic lemma in [ELMV, Section 3]. Here it bounds the number of states in boxes covering a forbidden-word set.
 
@@ -1525,7 +1525,7 @@ The Lean theorem `Erdos1148.erdos1148` has this type after unfolding `Statement`
 
 ## Acknowledgments
 
-The author used GPT 6.2 Astra to explore proof strategies, develop the Lean formalization, and prepare the manuscript.
+The author used GPT-6.2 Astra to explore proof strategies, develop the Lean formalization, and prepare the manuscript.
 
 ## References
 

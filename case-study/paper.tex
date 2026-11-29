@@ -8,7 +8,7 @@
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \title{From Proof Search to Lean Verification: Human--AI Collaboration on Erdős Problem 1148}
 \author{Tao REN}
-\reinaffiliation{AI Research, Rein Protocol Foundation}
+\reinaffiliation{AI Researcher}
 \reinemails{\href{mailto:tempest.ren@rein-protocol.org}{tempest.ren@rein-protocol.org}}
 \reinshorttitle{From Proof Search to Lean Verification}
 \reintrack{AI-assisted mathematical research}
@@ -40,15 +40,13 @@ independence across the whole system.
 \end{abstract}
 
 \hypertarget{a-problem-with-two-finish-lines}{%
-\section{A problem with two finish
-lines}\label{a-problem-with-two-finish-lines}}
+\section{The representation problem and its verification}\label{a-problem-with-two-finish-lines}}
 
-At message 500 the assistant reported a complete mathematical argument.
-At message 808, hundreds of interaction items later, the strongest
-compiled implication still had a hypothesis. At message 1007 the
-assistant first reported that the unconditional theorem had passed Lean.
-All three reports concerned exactly the same goal. What changed between
-them was the evidence available for crossing each finish line.
+The proof assistant first reported a complete written argument. When the
+author later asked what Lean had verified, the assistant could exhibit
+only an implication with an unproved hypothesis. By the end of the
+search it reported a theorem with that hypothesis discharged. These
+three reports mark the stages examined here.
 
 Erdős Problem 1148 \citep{bloom1148} asks whether there exists an integer \(N\) such that
 every integer \(n\ge N\) admits integers \(x,y,z\) satisfying
@@ -69,7 +67,7 @@ prompt as a human insight would change the history of the proof.
 \section{Protocol and evidence}\label{protocol-and-evidence}}
 
 The author requested a fresh GPT-6.2 Astra conversation with the problem
-statement and an offline constraint. The opening message at P0
+statement and an offline constraint. The opening message
 prohibited web search, remote research services, downloads, consultation
 of prior solutions or formalizations of this problem, and reading other
 conversations. It allowed installed Lean and mathlib, required source
@@ -84,7 +82,7 @@ declarations. Those lines identify packet entropy and full support as
 the route to removing a Duke hypothesis. The \textbf{proof context}
 received the statement and the restrictions in its launch prompt.
 Messages carrying later suggestions arrived through T3 from the
-coordinator. At positions 35--36 the author asked about model memory. The proof assistant replied that it could not reliably recall a complete
+coordinator. The author asked about model memory. The proof assistant replied that it could not reliably recall a complete
 solution or the problem's public status. Self-report cannot identify
 training exposure. The resulting theorem has no dependency on the public
 proof. The record supports a separate derivation in the proof context,
@@ -92,13 +90,12 @@ with methodological exposure in the upstream coordinator.
 
 Our evidence consists of the original T3 messages, selected command
 activity, a per-response accounting summarized by turn and stage, the
-finished source, and a later kernel replay. Numbers prefixed by P below
-are positions in the proof conversation. Tool actions also occupy positions in that sequence. The conversation remains private. The accompanying ledger reports usage by turn. We identified transitions by
+finished source, and a later kernel replay. The conversation remains private. We summarize the exchanges in English and report token counts by stage below. We identified transitions by
 changes in the mathematical statement claimed or checked, then compared
 the preceding instructions with the response. We distinguished direct
 web/mobile user messages from agent-originated messages delivered
 through T3. We could trace when a proposal reached the proof session even when its origin remained uncertain. User-facing messages
-were in Chinese. The descriptions below are English paraphrases.
+were in Chinese.
 
 \hypertarget{three-changes-in-the-search}{%
 \section{Three changes in the
@@ -108,85 +105,105 @@ search}\label{three-changes-in-the-search}}
 \subsection{Density one left the original question
 open}\label{density-one-left-the-original-question-open}}
 
-The first construction chose \(x=\lfloor\sqrt n\rfloor\). This choice covered three of the four residue classes. Moving the square introduced prime constraints in the remaining cases. The estimated number of exceptions
-up to \(X\) fell to \(O(X/(\log X)^2)\). An infinite sparse sequence of
-failures is compatible with that estimate. The answer at P36 correctly
-retained this obstruction. When the author authorized a change of
-direction, the coordinator asked at P38 for a pointwise count of
-solutions on the rescaled quadratic surface and for explicit attention
-to square factors.
+The proof session first fixed \(x=\lfloor\sqrt n\rfloor\). The remainder
+\(n-x^2\) can be a difference of two squares in three of the four
+residue classes modulo four. Varying \(x\) covered more cases and
+bounded the number of exceptions up to \(X\) by \(O(X/(\log X)^2)\). The
+author still needed a proof for every sufficiently large integer. Even
+an infinite sequence of exceptions could satisfy that estimate. After
+the author authorized a change of direction, the coordinator asked the
+proof session to count solutions for each individual integer and to
+track the effect of square factors.
 
-A narrow target on that surface could miss even when a valid
-representation existed. The case \(271803=3\cdot301^2\) made square
-factors an operational concern. At P58 an incoming coordinator message
-supplied a candidate matrix construction for large multiples \(ds^2\)
-with \(d\) fixed. It asked the proof session to check integrality and
-bounds. The eventual formal argument handles large squarefree kernels by
-scaling their representations and takes a maximum of finitely many
-thresholds for small kernels. This step changes the domain of the
-remaining search while preserving the quantifier on \emph{all}
-sufficiently large integers.
+A search restricted to a small region of the quadratic surface could
+miss a valid representation. The example \(271803=3\cdot301^2\) led the
+coordinator to propose a construction for integers \(ds^2\), where \(d\)
+is squarefree (no prime square divides it). The coordinator asked the
+proof session to check integrality and the bounds on all three squares.
+The eventual argument treats large \(d\) by scaling a representation of
+\(d\) by \(s\). For each of the finitely many smaller \(d\), a separate
+construction works above a threshold depending on \(d\). Taking the
+largest of these thresholds covers all the remaining square classes.
 
 \hypertarget{a-failed-converse-helped-select-a-useful-target}{%
 \subsection{A failed converse helped select a useful
 target}\label{a-failed-converse-helped-select-a-useful-target}}
 
-Searching a single class of forms excluded valid representations.
-At P200 a wider modular window produced an equivalence, but the
-existence of a hit for each discriminant remained open. At P319 the
-coordinating context proposed using integral changes of basis to obtain a representation whenever two consecutive continued-fraction digits equal one. The prompt supplied the three candidate bases, the parity
-checks to perform, and the instruction to look for represented integers
-whose cycles avoid the word. The proof session checked the basis changes
-and at P341 exhibited the representation \[6683=44^2+74^2-27^2.\] Its exact
-enumeration found no adjacent ones in the reduced cycles for that
-parameter. The identity proves representability. The exhaustive search shows that the two-digit condition can fail for a represented integer.
+Searching a single class of quadratic forms missed valid
+representations. Widening the search gave a criterion for
+representability but left open whether every sufficiently large integer
+satisfied it. The coordinator then proposed a sufficient condition for
+squarefree \(d\equiv2,3\pmod4\). Consider the integral forms
+\(Au^2-2Puv-Qv^2\) with \(A,Q>0\), \(P^2+AQ=d\) and \(|A-Q|<2P\). Each
+triple \((A,P,Q)\) is a reduced state. Taking successive
+continued-fraction digits of the positive root of \(Au^2-2Pu-Q=0\) moves
+through a cycle of these states. The coordinator supplied three
+candidate changes of basis and asked the proof session to check whether
+two consecutive digits equal to one would yield a bounded
+representation. It also asked whether a represented integer could miss
+this pair of digits in every cycle. The proof session verified the basis
+changes and found an example: \[6683=44^2+74^2-27^2.\] Its enumeration
+found no adjacent ones in any reduced cycle for 6683. Thus the digit
+test could certify a representation even though some represented
+integers failed the test.
 
-At P423 the proof session obtained a hit for sufficiently large parameters
-splitting at three prescribed primes. Its threshold depended on
-that choice. The author asked the session to continue at P425. At P454 it proposed comparing two counts. Write \(R(d)\)
-for the total number of reduced states of discriminant \(4d\). If all
-cycles avoid the word, both continued-fraction endpoints are
-constrained. Covering the surviving endpoint pairs and bounding close
-pairs of forms at fixed mixed trace gives a power saving below
-\(d^{1/2}\). Counting roots of quadratic congruences yields, for each
-sufficiently large relevant \(d\), a lower bound of size
-\(d^{1/2-\epsilon}\) for any fixed positive \(\epsilon\) in the
-manuscript. The contradiction concerns the same \(d\) and the same
-\(R(d)\). It avoids the earlier need to select three small primes that
-work uniformly. This comparison appears in the proof session after the
-word target had already been supplied to it.
+The proof session first established the digit condition for a family
+specified by three primes, with a threshold depending on those primes.
+When the author asked it to continue, the session proposed comparing two
+counts for the same \(d\). Let \(R(d)\) be the number of reduced states
+just defined. If every cycle avoids adjacent ones, the digits in both
+directions restrict the two roots of each form. Covering the possible
+root pairs by small boxes and bounding the number of forms in each box
+gives an upper bound proportional to \(d^{1/2-\delta}\) for some fixed
+\(\delta>0\). Counting solutions of quadratic congruences gives a lower
+bound proportional to \(d^{1/2-\epsilon}\) for every fixed
+\(\epsilon>0\) and all sufficiently large squarefree
+\(d\equiv2,3\pmod4\). Taking \(\epsilon<\delta\) makes the lower bound
+exceed the upper bound. Hence some cycle must contain adjacent ones. The
+coordinator had proposed the digit test. The proof session supplied the
+argument that forces it to succeed.
 
 \hypertarget{the-formalization-changed-the-argument}{%
 \subsection{The formalization changed the
 argument}\label{the-formalization-changed-the-argument}}
 
-At P502 the author asked how the written proof could be complete while
-Lean was unfinished. The response at P503 identified both bounds as
-missing formal work. At P505 the author explicitly requested completion.
-The written root count moved a marked vector along a cycle and estimated an area. At P530 and P590 the proof session developed a different argument for Lean. It reduced integral data by descent and counted finite slots. The slots needed a bound on how many input roots
-could share one label. A count of available labels alone would have been
-insufficient.
+When the author first asked how the written proof could be complete
+while Lean was unfinished, the assistant identified both counting bounds
+as outstanding. The author asked it to finish the formal proof. The
+written lower bound moved a marked vector along a cycle and estimated an
+area. For Lean, the proof session instead reduced the integral data by
+descent and assigned the inputs to finitely many labels. To recover a
+bound on the number of inputs, it also had to bound how many inputs
+could receive each label.
 
-By P808 the program proved \texttt{RootDensityAt\ 16384\ →\ Statement}.
-Its axiom list could be clean even if nobody had proved the premise.
-When the author asked again at P810, the assistant showed this implication in its reply at P811. The coordinator at P813 suggested
-expressing the root count through a square-supported convolution, taking
-a limit separately for each discriminant and proving a lower estimate
-uniform over discriminants. The proof session reported the
-fixed-parameter limit at P924 and a residue estimate from nonnegative
-coefficients on a complex disk at P983. Fixing a possible exceptional
-character \emph{before} varying the discriminant allowed one constant
-and one threshold for the whole family. The final type at P1007 carries
-no density parameter. Asking for the type of the strongest theorem let the author see which premise still needed a proof.
+When the author asked a second time what Lean had proved, the assistant
+displayed a conditional theorem. Its conclusion, called
+\texttt{Statement} in the code, was the bounded representation asserted
+in the introduction. Its premise, \texttt{RootDensityAt\ 16384},
+required sufficiently many solutions of \(b^2\equiv d\pmod m\). More
+precisely, let \(S_d(X)\) count these residue classes over positive
+moduli \(m\le X\). For every sufficiently large squarefree
+\(d\equiv2,3\pmod4\), the premise required some integer \(T\ge1\) for
+which \(S_d(dT^2)/(dT^2)\ge d^{-1/16384}\). Lean had checked the
+implication while this premise was still open.
+
+The coordinator suggested first taking a limit for each fixed \(d\),
+then proving an estimate valid across the family. The proof session
+obtained the fixed-parameter limit and used nonnegative coefficients of
+a power series to bound the residue. By fixing a possible exceptional
+character before varying \(d\), it obtained one constant and one
+threshold valid throughout the family. This supplied the missing density
+estimate. The final Lean theorem asserts bounded representability for
+every sufficiently large integer without a density hypothesis.
 
 \hypertarget{what-the-checks-establish}{%
 \section{What the checks establish}\label{what-the-checks-establish}}
 
-The final proof gives existence of a threshold without computing it. In
-its discrete comparison, a missed word gives \(R(d)^{8192}\le d^{4095}\)
+The proof establishes that a threshold exists but gives no numerical value for it. In
+its discrete comparison, if every cycle avoids adjacent ones, the upper bound is \(R(d)^{8192}\le d^{4095}\)
 while the lower bound gives the strict reverse inequality beyond a
 common threshold. The seven project modules compile under Lean 4.33.0.
-After the original session, an independent audit checked the
+After the original session, a separate audit checked the
 correspondence with the natural-number formulation, including its use of truncated subtraction, recompiled the modules and replayed the final theorem's
 68,759 dependent declarations in an empty environment. The resulting
 axiom set was \texttt{propext}, \texttt{Classical.choice}, and
@@ -198,10 +215,7 @@ proof-session derivation. To derive the qualitative two-digit hit from the equid
 normalized golden-ratio form, whose positive root lies strictly between
 \(3/2\) and \(2\). The first two digits are then one. The present
 argument obtains a hit by counting states that could avoid the word.
-Both routes use arithmetic information about nearby pairs. Thus there is
-a substantive difference of proof strategy alongside a recognizable
-mathematical relationship. A theorem dependency audit tests the former
-at the level of formal imports and proof terms. An author's or a model's prior knowledge lies outside the scope of that check.
+Both routes use arithmetic information about nearby pairs. The audit establishes which declarations the Lean proof uses. Comparing the two mathematical arguments requires examining how each establishes the occurrence of adjacent ones. An author's or a model's prior knowledge lies outside the scope of that check.
 
 \hypertarget{resource-accounting}{%
 \section{Resource accounting}\label{resource-accounting}}
@@ -210,8 +224,7 @@ The local ledger covers 17 completed turns, from 27 November 2026 at
 02:56 UTC through 28 November at 23:05 UTC, ending with the original
 LaTeX delivery. Its 606 response records include repeated cached
 context. They span pauses between turns and do not measure continuous
-accelerator time. Summing the stage rows gives the following disjoint
-groups.
+accelerator time. The table groups turns by the work performed and totals the tokens in each group.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
@@ -247,16 +260,13 @@ measures traffic under this session's context-reuse pattern. Converting
 it to monetary cost, energy, or a ratio of human to machine effort would
 require other measurements. It excludes coordinating-context usage, the
 subsequent audit, later manuscript revisions and the present case study.
-The accompanying usage.csv preserves the stage breakdown, timestamps and
-component counts.
+
 
 \hypertarget{interpretation-and-limitations}{%
 \section{Interpretation and
 limitations}\label{interpretation-and-limitations}}
 
-Three features appear consequential in this trajectory. First, the
-operator continued to demand the original quantifier after a density-one
-result. Second, the coordinator supplied specific lemmas that the proof session could test. Third, the project kept finite
+Three features of the interaction are visible in the record. First, after the density-one estimate, the author asked for a proof covering every sufficiently large integer. Second, the coordinator supplied specific lemmas that the proof session could test. Third, the project kept finite
 evidence, a written proof, a conditional Lean implication and an
 unconditional theorem distinguishable. This last distinction allowed the
 human to direct substantial work to an obligation that a compilation
