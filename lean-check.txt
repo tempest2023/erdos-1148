@@ -1,0 +1,204 @@
+Offline source compilation and kernel replay
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Reference mathlib commit: db584cd6d46c92f209a44c0f1c829460d327499d
+Command: python3 check_lean.py
+
+Erdos1148.lean  sha256=bc47671174a7771b4ff23a5c8fb4f354e8f0ebdfcbcfce840acc0ebcdf2dee6b
+'Erdos1148.square_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.primitive_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.patch_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.recover_from_residuals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.residual_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.two_prime_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.shifted_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.second_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.exceptional_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.factor_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.partial_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.fixed_square_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.squarefree_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_iff_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.example_271803' does not depend on any axioms
+'Erdos1148.unmarked_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.near_seven_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.offset_two_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.nonprincipal_example' does not depend on any axioms
+'Erdos1148.principal_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.consecutive_shears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.middle_remainders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.small_odd_principal_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.wide_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.window_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.half_period_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.geometric_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.geometric_window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.aligned_divisor_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.fifteen_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.four_root_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.near_top_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.top_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_iff_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.diagonal_of_root_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.binary_sum_of_negative_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.prime_seven_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.prime_three_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.primes_outside_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.binary_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.bounded_diagonal_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.squarefree_diagonal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.mixed_square_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.binary_lift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.lift_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.seven_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.lift_pell_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.example_2851' does not depend on any axioms
+'Erdos1148.axis_signs_to_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.crossing_nonempty' does not depend on any axioms
+'Erdos1148.integral_basis_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_packet_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.fundamental_form_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.small_packet_avoids_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_iff_odd_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.broad_cone_represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.reduced_parity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.cf_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.odd_digit_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.preceding_two_ones_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_word_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.two_ones_represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.two_ones_iff_divisor_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.chain_parity_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.example_70_without_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.example_6683' does not depend on any axioms
+'Erdos1148.example_6683_without_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.spaced_roots_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.split_factor_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.fractional_interval_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.three_split_primes_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.close_pair_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.pair_trace_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.pair_commutator_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.stable_index_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.mem_reducedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.reducedPairs_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.small_denominator_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.root_to_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.companion_eigenline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.box_collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.forbidden_cylinder_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.forbidden_block_constants' does not depend on any axioms
+'Erdos1148.companion_pair_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.pair_rational_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.modulus_to_reduced_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.oriented_carry_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.root_count_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.reduced_lower_of_root_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.shell_column_det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.positive_column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.pair_column_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.common_basis_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.reduced_orbit_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.surviving_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.roots_split_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.roots_ramified_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.roots_at_two_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.localRoots_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_root_density_and_missed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.prime_power_root_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.rootTable_length_sum' depends on axioms: [propext, Quot.sound]
+'Erdos1148.fixed_trace_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.divisor_root_subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.fixed_trace_subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.coefficient_box_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.missed_upper_of_coefficient_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_root_density_and_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.missed_cylinder_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.coefficients_close_of_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.surviving_grid_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.missed_coefficient_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.missed_count_pow_8192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_single_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.missed_size_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_root_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.round_root_density_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_arbitrary_scale_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.square_lift_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.root_density_from_square_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.density_of_square_lift_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_square_lift_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0
+
+Erdos1148Mean.lean  sha256=64b69b9e77a90fe2fb91a373965eb973ea1bc550a834cd87b9bed72915e86a0a
+'Erdos1148.square_moebius_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.square_zeta_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.summatory_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.square_lift_summatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.hyperbola_mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.bounded_periodic_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.hyperbola_mean_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0
+
+Erdos1148Density.lean  sha256=f31b19493664b6f0df0bc8ce44c8410dc630c6371fe92d5b82e092ca19b0603d
+'Erdos1148.quadraticValue_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.quadraticValue_nonprincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.quadraticValue_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.root_eq_squarefree_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.density_of_quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.root_moebius_square_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.square_lift_character_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.quadratic_partial_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.quadratic_harmonic_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.square_lift_mean_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.statement_of_quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0
+
+Erdos1148Siegel.lean  sha256=b339a48b77dbf30845c340b283603caa7ccf9632b9b19d2f15fec9b02821f84a
+'Erdos1148.product_character_partial_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.four_coefficients_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0
+
+Erdos1148Analysis.lean  sha256=73bd93cb29894ec8332e49a31ae5e4df89fddd8005f993f2b47026998c973790
+'Erdos1148.quadraticCharMod_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.quadraticLAtOne_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.Lχ_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.Lχ_disk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.Lχ_one_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0
+
+Erdos1148Pole.lean  sha256=e7d13cd92ebaa0c42177869acded1e638695cc09f8bf6d2833a23a10f2e8a51c
+'Erdos1148.positive_pole_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.disk_pole_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.positive_series_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.subpower_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0
+
+Erdos1148Proof.lean  sha256=967601646fb484f3a6b9885979f3f8011059abdd6abfde57d1e30d0c073aa5a9
+'_private.Erdos1148Proof.0.Erdos1148.single_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Erdos1148Proof.0.Erdos1148.pair_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Erdos1148.Represented : ℤ → Prop :=
+fun n => ∃ x y z, n = x ^ 2 + y ^ 2 - z ^ 2 ∧ max (max (x ^ 2) (y ^ 2)) (z ^ 2) ≤ n
+def Erdos1148.Statement : Prop :=
+∃ N, ∀ (n : ℤ), N ≤ n → Represented n
+Erdos1148.erdos1148 : Statement
+erdos1148 : Statement
+'Erdos1148.arbitrary_scale_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.uniform_quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1148.erdos1148' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit 0
+replaying Erdos1148
+leanchecker Erdos1148: exit 0
+replaying Erdos1148Mean
+leanchecker Erdos1148Mean: exit 0
+replaying Erdos1148Density
+leanchecker Erdos1148Density: exit 0
+replaying Erdos1148Siegel
+leanchecker Erdos1148Siegel: exit 0
+replaying Erdos1148Analysis
+leanchecker Erdos1148Analysis: exit 0
+replaying Erdos1148Pole
+leanchecker Erdos1148Pole: exit 0
+replaying Erdos1148Proof
+leanchecker Erdos1148Proof: exit 0
+
+All seven source modules and their kernel replays passed.
