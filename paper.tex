@@ -17,12 +17,12 @@
 
 \begin{abstract}
 
-We prove Erdős Problem 1148. There is an integer \(N\) such that every integer \(n\ge N\) admits a representation \(n=x^2+y^2-z^2\) with \(x^2,y^2,z^2\le n\). A construction for each fixed square class reduces the problem to squarefree kernels. For the remaining positive fundamental discriminants \(4d\), an occurrence of the word \(11\) in any reduced cycle gives a bounded representation. Let \(R(d)\) count all reduced states. If every cycle misses the word, both endpoints lie in a restricted set of continued fractions. A covering estimate and a count of simultaneous conjugacy classes of integral matrix pairs give \(R(d)\ll d^{1/2-\delta}\) for an absolute \(\delta>0\). The Dirichlet series of congruence roots and a lower bound for real quadratic character values at one give \(R(d)\gg_\epsilon d^{1/2-\epsilon}\). Comparing the two estimates at each discriminant proves the theorem. The argument gives no numerical value for \(N\).
-
-Sections 8 and 9 treat square classes. Section 16 constructs the representation from two continued-fraction digits, and Section 17 proves that these digits occur for every sufficiently large discriminant in the family. Sections 18–20 give the counting and analytic arguments used in Lean, including the treatment of a possible exceptional real zero. The final theorem is \texttt{Erdos1148.erdos1148 : Erdos1148.Statement}. Section 20.4 gives its full statement and verification procedure.
+We prove that there is an integer \(N\) such that every integer \(n\ge N\) admits a representation \(n=x^2+y^2-z^2\) with \(x^2,y^2,z^2\le n\), resolving Erdős Problem 1148. A construction for each fixed square class reduces the problem to squarefree kernels. For the remaining positive fundamental discriminants \(4d\), an occurrence of the word \(11\) in any reduced cycle gives a bounded representation. Let \(R(d)\) count all reduced states. If every cycle misses the word, both endpoints lie in a restricted set of continued fractions. A covering estimate and a count of simultaneous conjugacy classes of integral matrix pairs give \(R(d)\ll d^{1/2-\delta}\) for an absolute \(\delta>0\). The Dirichlet series of congruence roots and a lower bound for real quadratic character values at one give \(R(d)\gg_\epsilon d^{1/2-\epsilon}\). Comparing the two estimates at each discriminant proves the theorem. The treatment of a possible exceptional real zero leaves \(N\) ineffective.
 
 \end{abstract}
 \section{Fixing one square}
+
+Call a representation \(n=x^2+y^2-z^2\) by integers bounded if \(\max\{x^2,y^2,z^2\}\le n\).
 
 \textbf{Theorem 1.} Let \(n\ge4\) be an integer and put \(k=\lfloor\sqrt n\rfloor\). With \(x=k\), a bounded representation exists if and only if \(r=n-k^2\not\equiv2\pmod4\).
 
@@ -35,25 +35,25 @@ In particular, every \(n\ge4\) congruent to 0 or 1 modulo 4 is represented, sinc
 \section{Varying the first square}
 
 \textbf{Theorem 2.} For a nonnegative integer \(n\), put \(k=\lfloor\sqrt n\rfloor\). A bounded representation exists if and only if there are integers \(x,u,v\) satisfying
-\[
+\begin{equation}\label{eq:s2-1}
 0\le x\le k,\quad 0\le u\le v,\quad u\equiv v\pmod2,\quad
 u+v\le2k,\quad uv=n-x^2.
-\]
+\end{equation}
 
 \textbf{Proof.} Replace the coordinates by their absolute values. Since \(x^2\le n\), we have \(y^2-z^2\ge0\), so \(y\ge z\). Taking \(u=y-z,v=y+z\) gives \(uv=n-x^2\) and \(u+v=2y\le2k\). Conversely, put \(y=(v+u)/2,z=(v-u)/2\). The parity condition gives integers satisfying \(0\le z\le y\le k\), and \(y^2-z^2=uv\) as required.
 
 \section{Factor bounds after shifting the square}
 
-\textbf{Theorem 3.} Suppose \(j\ge0\) and \(k\ge2j+2\) are integers. If \(m=n-(k-j)^2=uv\) with \(u,v\ge j+2\) of the same parity, then \(n\) has a bounded representation.
+\textbf{Theorem 3.} Let \(n\ge0\) be an integer and \(k=\lfloor\sqrt n\rfloor\). Suppose \(j\ge0\) and \(k\ge2j+2\) are integers. If \(m=n-(k-j)^2=uv\) with \(u,v\ge j+2\) of the same parity, then \(n\) has a bounded representation.
 
 \textbf{Proof.} Write \(a=j+2\). The inequality \((u-a)(v-a)\ge0\) gives \(a(u+v)\le m+a^2\). Also,
-\[
+\begin{equation}\label{eq:s3-1}
 m+a^2 \le 2k(j+1)-j^2+(j+2)^2
 =2k(j+1)+4j+4\le2k(j+2).
-\]
+\end{equation}
 Hence \(u+v\le2k\). Take \(x=k-j\), interchange the factors to ensure \(u\le v\), and apply Theorem 2.
 
-\textbf{Theorem 4.} Suppose \(k\ge8\). If \(n\) has no bounded representation, all three of the following hold.
+\textbf{Theorem 4.} Let \(n\) be an integer with \(k=\lfloor\sqrt n\rfloor\ge8\). If \(n\) has no bounded representation, all three of the following hold.
 
 \begin{enumerate}
 \item \(n-k^2\equiv2\pmod4\).
@@ -68,92 +68,92 @@ If \(m\) is composite, Theorem 3 with \(j=3\) precludes a factorization with bot
 \section{Counting the exceptions}
 
 \textbf{Corollary.} Let \(E(X)\) count the integers in \([1,X]\) without a bounded representation. Then
-\[
+\begin{equation}\label{eq:s4-1}
 E(X)=O\!\left(\frac{X}{(\log X)^2}\right).
-\]
+\end{equation}
 In particular, the represented integers have natural density one.
 
 \textbf{Proof.} Write \(K=\lfloor\sqrt X\rfloor\) and discard the at most 63 integers with \(k<8\). By Theorem 4, each exception yields primes \(p,q\) and an integer \(s\in\{1,3\}\) such that \(m=sq\). Since \(n<(k+1)^2\), we have \(p<4k\) and \(q\le m<8k\). Given \((p,q,s)\), we recover both unknowns by
-\[
+\begin{equation}\label{eq:s4-2}
 4k=sq-p+8,\qquad n=p+(k-1)^2.
-\]
+\end{equation}
 Thus each triple accounts for at most one exception. Writing \(\pi(t)\) for the number of primes up to \(t\) gives \(E(X)\le63+2\pi(4K)\pi(8K)\).
 
-For completeness, each prime in \((a,2a]\) divides \(\binom{2a}{a}\) because the numerator \((a+1)\cdots(2a)\) contains the prime and the denominator \(a!\) does not. Their product is at most \(\binom{2a}{a}\le4^a\). Set \(\vartheta(t)=\sum_{p\le t}\log p\) and sum over \(a=1,2,4,\ldots,2^{h-1}\) to obtain \(\vartheta(2^h)\le(2^h-1)\log4\). Rounding \(t\) up to a power of two gives \(\vartheta(t)\le2t\log4\). Primes at most \(\sqrt t\) number at most \(\sqrt t\), and each larger prime contributes at least \((\log t)/2\) to the logarithmic sum. Thus \(\pi(t)\le\sqrt t+2\vartheta(t)/\log t=O(t/\log t)\), as required.
+Each prime in \((a,2a]\) divides \(\binom{2a}{a}\) because the numerator \((a+1)\cdots(2a)\) contains the prime and the denominator \(a!\) does not. Their product is at most \(\binom{2a}{a}\le4^a\). Set \(\vartheta(t)=\sum_{p\le t}\log p\) and sum over \(a=1,2,4,\ldots,2^{h-1}\) to obtain \(\vartheta(2^h)\le(2^h-1)\log4\). Rounding \(t\) up to a power of two gives \(\vartheta(t)\le2t\log4\). Primes at most \(\sqrt t\) number at most \(\sqrt t\), and each larger prime contributes at least \((\log t)/2\) to the logarithmic sum. Thus \(\pi(t)\le\sqrt t+2\vartheta(t)/\log t=O(t/\log t)\), as required.
 
 \section{Scope of the prime conditions}
 
-This count still allows infinitely many exceptions. To proceed from it alone one would have to find a factor pair as in Theorem 2 for every sufficiently large \(n\) satisfying Theorem 4. For example, \(n=383\) gives \(k=19\) and prime residuals 59 and 127, yet \(383=14^2+14^2-3^2\). The prime conditions are compatible with a bounded representation.
+The prime conditions of Theorem 4 are necessary for an exception. For \(n=383\) both residuals are prime, \(383-18^2=59\) and \(383-16^2=127\), and \(383=14^2+14^2-3^2\).
 
 \section{Formal statements for the elementary constructions}
 
-In \texttt{Erdos1148.lean}, \texttt{floor\_\allowbreak{}construction} and \texttt{partial\_\allowbreak{}result} verify Theorem 1 and its consequence, and \texttt{factor\_\allowbreak{}criterion} verifies Theorem 2. Theorems 3 and 4 are implemented in \texttt{shifted\_\allowbreak{}factors} and \texttt{two\_\allowbreak{}prime\_\allowbreak{}obstructions}. The identities and bounds used to recover an exception are \texttt{recover\_\allowbreak{}from\_\allowbreak{}residuals} and \texttt{residual\_\allowbreak{}sizes}. Section 4 gives the combinatorial and asymptotic argument on paper. The final proof term is in \texttt{Erdos1148Proof.lean}, with the compilation and axiom audit in \texttt{lean-check.txt}.
+In \texttt{Erdos1148.lean}, \texttt{floor\_\allowbreak{}construction} and \texttt{partial\_\allowbreak{}result} verify Theorem 1 and its consequence, and \texttt{factor\_\allowbreak{}criterion} verifies Theorem 2. Theorems 3 and 4 are implemented in \texttt{shifted\_\allowbreak{}factors} and \texttt{two\_\allowbreak{}prime\_\allowbreak{}obstructions}. The identities and bounds used to recover an exception are \texttt{recover\_\allowbreak{}from\_\allowbreak{}residuals} and \texttt{residual\_\allowbreak{}sizes}. Section 4 gives the combinatorial and asymptotic argument on paper.
 
 \section{Pointwise counting in a fixed real region}
 
-Write \(Q=x^2+y^2-z^2\) and \(B=\sqrt n\). By Theorem 1 it suffices to consider \(n\equiv2,3\pmod4\). In particular, squares and multiples of four are covered. Set \(X=x/B,\ T=(y-z)/B,\ V=(y+z)/B\) and take
-\[
+Write \(Q=x^2+y^2-z^2\) and \(B=\sqrt n\). By Theorem 1 it suffices to consider \(n\equiv2,3\pmod4\). Set \(X=x/B,\ T=(y-z)/B,\ V=(y+z)/B\) and take
+\begin{equation}\label{eq:s7-1}
  b(t)=\begin{cases}\exp(1-1/(1-t^2)),&|t|<1,\\0,&|t|\ge1,\end{cases}
  \; f(X)=b(100(X-0.75)),\; g(T)=b(100(T-0.50)).
-\]
+\end{equation}
 On the surface, \(V=(1-X^2)/T\). Where \(fg>0\), we have \(0.74<X<0.76,\ 0.49<T<0.51\) and hence \(0.82<V<0.93\). The coordinates \(Y=(V+T)/2,\ Z=(V-T)/2\) are strictly inside the cube. To obtain a smooth compactly supported ambient weight, multiply by \(h(V)\), with \(h\) identically one on \([0.82,0.93]\) and supported in \((0.80,0.95)\). Such a cutoff is obtained by convolving the indicator of a slightly larger interval with a normalized smooth bump of small support. The resulting weight \(w\) has value one at \((X,Y,Z)=(12,11,3)/16\). A change of variables gives the real density
-\[
+\begin{equation}\label{eq:s7-2}
  J_w=\int_{Q=1}w\,\frac{dS}{|\nabla Q|}
  =\frac12\int f(X)\,dX\int g(T)\,\frac{dT}{T}>0 .
-\]
-The inverse Jacobian from \((Y,Z)\) to \((T,V)\) is \(1/2\), and integration in \(V\) supplies \(1/T\). Dilation by \(B\) multiplies surface area by \(B^2\) and the gradient by \(B\), giving the real main-term scale \(B\).
+\end{equation}
+The substitution gives \(dY\,dZ=\tfrac12\,dT\,dV\), and integration in \(V\) supplies \(1/T\). Dilation by \(B\) multiplies surface area by \(B^2\) and the gradient by \(B\), giving the real main-term scale \(B\).
 
 \subsection{Local densities and square factors}
 
 Every integer has a primitive representation without the real restriction. Choose \(x\in\{0,1\}\) of parity opposite to \(n\) and set \(y=(n-x^2+1)/2,\ z=y-1\). We compute the primitive local density as the limit of the number of solutions modulo \(p^a\) with at least one unit coordinate, divided by \(p^{2a}\).
 
 For an odd prime \(p\) the substitution \((x,y,z)\mapsto(x,u,v)=(x,y-z,y+z)\) is invertible modulo \(p\). Nonzero \(u\) contributes \(p(p-1)\) solutions, and \(u=0\) contributes \(p\#\{x:x^2=n\bmod p\}\). When \(p\mid n\), remove the origin. Each remaining solution has a unit partial derivative, so at the next level two digits are free and the third is fixed by a nonsingular linear equation. There are \(p^2\) lifts. With \(\chi_p\) denoting the Legendre symbol, this gives
-\[
+\begin{equation}\label{eq:s7-3}
  \alpha_p^*(n)=
  \begin{cases}1+\chi_p(n)/p,&p\nmid n,\\1-p^{-2},&p\mid n.\end{cases}
-\]
+\end{equation}
 
-At 2, every solution in the remaining classes has an odd coordinate. The squares 0, 1 and 4 modulo 8 have multiplicities 2, 4 and 2. For \(n\equiv2\pmod4\) the two positive coordinates are odd and \(n\bmod8\) determines the square of the third coordinate, giving 32 solutions. For \(n\equiv3\pmod4\) the negative coordinate is odd, the other two even, and their squares add to 0 or 4 as required, again giving 32. For \(a\ge3\), pair the solutions modulo \(2^a\) by adding \(2^{a-1}\) to the first odd coordinate. This fixed-point-free involution toggles the bit of \(Q\) at position \(a\). One member of each pair has eight lifts and the other has none. The solution count quadruples at each step, so \(\alpha_2^*=32/64=1/2\). Direct enumeration gives the same counts modulo 8, 16 and 32.
+At 2, every solution in the remaining classes has an odd coordinate. The squares 0, 1 and 4 modulo 8 have multiplicities 2, 4 and 2. For \(n\equiv2\pmod4\) the coordinates \(x,y\) are odd and \(n\bmod8\) determines the square of the third coordinate, giving 32 solutions. For \(n\equiv3\pmod4\) \(z\) is odd, \(x,y\) are even, and their squares add to 0 or 4 as required, again giving 32. For \(a\ge3\), pair the solutions modulo \(2^a\) by adding \(2^{a-1}\) to the first odd coordinate. This fixed-point-free involution toggles the bit of \(Q\) at position \(a\). One member of each pair has eight lifts and the other has none. The solution count quadruples at each step, so \(\alpha_2^*=32/64=1/2\). Direct enumeration gives the same counts modulo 8, 16 and 32.
 
 Write \(n=ds^2\) with \(d\) positive and squarefree. In the remaining residue classes \(d\equiv2,3\pmod4\) and \(s\) is odd. For odd primes write \(\chi(p)=(d/p)\) and set \(\chi(2)=0\). Rewriting an unramified factor as \((1-p^{-2})/(1-\chi(p)/p)\) gives the candidate primitive local product
-\[
+\begin{equation}\label{eq:s7-4}
  A(d,s)=\frac12\prod_{p>2}(1-p^{-2})\ L(1,\chi)
                  \prod_{p\mid s}(1-\chi(p)/p).
-\]
-Here \(L(1,\chi)\) denotes the value obtained by approaching one from the right in the Euler factors at good primes. For each \(\epsilon>0\) the finite correction product is at least \(c_\epsilon s^{-\epsilon}\), since for all sufficiently large \(p\) one has \(1-1/p\ge p^{-\epsilon}\) and the remaining primes contribute a fixed positive factor. Positivity at individual primes leaves open a lower bound uniform in \(d\) for \(L(1,\chi)\).
+\end{equation}
+Here \(L(1,\chi)\) denotes the value obtained by approaching one from the right in the Euler factors at good primes. For each \(\epsilon>0\) the finite correction product is at least \(c_\epsilon s^{-\epsilon}\), since for all sufficiently large \(p\) one has \(1-1/p\ge p^{-\epsilon}\) and the remaining primes contribute a fixed positive factor. Section 17.4 supplies the lower bound for \(L(1,\chi)\) uniform in \(d\).
 
 Let \(W(n)\) and \(P(n)\) be the weighted counts of all and primitive representations, respectively. Splitting by the greatest common divisor of the three coordinates gives exactly
-\[
+\begin{equation}\label{eq:s7-5}
  W(n)=\sum_{a^2\mid n}P(n/a^2).
-\]
-Removing this divisor preserves the normalized point. A representation of \(d\) gives one in each of its square multiples. For a small unrepresented \(d\), estimates only at large squarefree kernels leave open the sequence \(d s^2\) as \(s\) grows.
+\end{equation}
+Removing this divisor preserves the normalized point. A representation of \(d\) gives one in each of its square multiples. Theorem 5 treats the multiples \(ds^2\) of each fixed kernel, including kernels that lack a bounded representation.
 
 \subsection{Fourier expansion and the remaining error}
 
 Expand the count of all representations directly. The remaining classes force \(u=y-z\) to be odd and \(x\) to have parity opposite to \(n\). Conversely, for each positive odd \(u\) set
-\[
+\begin{equation}\label{eq:s7-6}
  R_u(n)=\{r\bmod 2u:r\not\equiv n\pmod2,\ r^2\equiv n\pmod u\}.
-\]
+\end{equation}
 If \(x\bmod 2u\) belongs to this set, then \(v=(n-x^2)/u\) is odd and the integers \(y,z\) are uniquely recovered. Thus in this region we have exactly
-\[
+\begin{equation}\label{eq:s7-7}
  W(n)=\sum_{u>0\ {\rm odd}}g(u/B)
        \sum_{r\in R_u(n)}\ \sum_{x\equiv r\ (2u)} f(x/B).
-\]
+\end{equation}
 Write \(e(t)=e^{2\pi it}\) and \(\widehat f(\xi)=\int f(t)e(-\xi t)dt\). Expand the periodic function of period \(2u\) given by \(\sum_j f((t+2uj)/B)\) into a Fourier series. Its coefficient at \(h\) is \(B\widehat f(hB/(2u))/(2u)\) by substitution. Repeated integration by parts gives absolute convergence. Thus \(W=M_0+E\), where
-\[
+\begin{equation}\label{eq:s7-8}
  M_0=B\widehat f(0)\sum_{u>0\ {\rm odd}}\frac{g(u/B)}{2u}|R_u(n)|,
 \quad
  E=B\sum_{u>0\ {\rm odd}}\frac{g(u/B)}{2u}
  \sum_{h\ne0}\widehat f(hB/(2u))\sum_{r\in R_u(n)}e(hr/(2u)).
-\]
-Here \(u\asymp B\), so low-frequency Fourier coefficients do not decay as \(n\) grows. The trivial root-sum bound \(|R_u(n)|\) cannot save a power over the zero-frequency term. Even \(M_0>0\) only ensures that some moduli have roots. A root must also enter the prescribed real interval.
+\end{equation}
+For fixed \(h\), the argument \(hB/(2u)\) stays bounded because \(u\asymp B\). Bounding the root sum by \(|R_u(n)|\) gives the same order as the zero-frequency term. The condition \(M_0>0\) detects a modulus with roots. A contribution to \(W(n)\) requires a root in the prescribed real interval.
 
 \textbf{A sufficient estimate for this approach.} For the fixed functions \(f,g\), suppose there exist \(\eta>0,c>0,C>0\) such that for every sufficiently large remaining \(n=ds^2\),
-\[
+\begin{equation}\label{eq:s7-9}
  M_0(n)\ge c B^{1-\eta/2},\qquad
- E(n)\ge-C B^{1-\eta},
-\]
-Then \(W(n)>0\). A weaker sufficient estimate would give, for each such \(n\), both \(M_0>0\) and \(E\ge-(1-\delta)M_0\) for a fixed \(\delta>0\). For primitive points, a spectral approach could instead establish \(P(n)=c_w B A(d,s)+O_w(B^{1-\eta})\) and \(A(d,s)\gg_w B^{-\eta/2}\), with \(c_w>0\) and all constants independent of \(d,s\). Such a distribution theorem would also need to account for any spectral term of main-term size and control its sign. These are stronger sufficient conditions because the region is fixed. Averaging over \(n\) or fixing \(s\) does not give the required quantifiers.
+ E(n)\ge-C B^{1-\eta}.
+\end{equation}
+Then \(W(n)>0\). A weaker sufficient estimate would give, for each such \(n\), both \(M_0>0\) and \(E\ge-(1-\delta)M_0\) for a fixed \(\delta>0\). For primitive points it would suffice to establish \(P(n)=c_w B A(d,s)+O_w(B^{1-\eta})\) and \(A(d,s)\gg_w B^{-\eta/2}\), with \(c_w>0\) and all constants independent of \(d,s\).
 
 \subsection{Pointwise computations}
 
@@ -174,7 +174,7 @@ Direct enumeration uses the congruence sum above. Points are counted where \(fg>
 \end{tabular}\end{adjustbox}
 \end{center}
 
-The first four inputs are \(3s^2\) with \(s=101,301,1001,3001\). The cases with positive zero-frequency term and zero weighted count exhibit complete cancellation at finite inputs and do not rule out an eventual estimate. Points elsewhere in the cube are allowed.
+The first four inputs are \(3s^2\) with \(s=101,301,1001,3001\). The cases with positive zero-frequency term and zero weighted count exhibit complete cancellation at finite inputs.
 
 The second row can be checked with integers alone. The interval is \(386\le x\le396\) and the only odd values of \(u\) are 257, 259, 261, 263 and 265. Only 259 and 263 admit eligible roots. Modulo 518 they are 112 and 406, and modulo 526 they are 178 and 348. All miss the interval, proving \(M_0>0=W\) independently of quadrature. The last row contains the point \((2352,2202,617)\).
 
@@ -182,46 +182,46 @@ The Lean lemmas are \texttt{square\_\allowbreak{}multiple} for closure under squ
 
 \section{A pointwise theorem in each square class}
 
-\textbf{Theorem 5.} For every positive integer \(d\) there is an \(S(d)\) such that every integer \(s\ge S(d)\) gives a bounded representation of \(ds^2\). Here \(d\) is arbitrary, and \(s\) has no prescribed small prime factor.
+\textbf{Theorem 5.} For every positive integer \(d\) there is an \(S(d)\) such that every integer \(s\ge S(d)\) gives a bounded representation of \(ds^2\).
 
 First consider a construction by rounding a real root. For odd \(s\) let \(h\) equal zero for odd \(d\) and one otherwise, and put \(t=\sqrt{d-1}-h\). For sufficiently large \(s\) one has \(T=s+2t\sqrt s>0\). Choose the least integer \(L\) with \(L\ge 2\sqrt T\) and \(L\equiv 1+s\pmod 4\). Then \(0\le L-2\sqrt T<4\), giving
-\[
+\begin{equation}\label{eq:s8-1}
  0\le L^2/4-T < 2(L/2+\sqrt T)=O_d(\sqrt s)
-\]
+\end{equation}
 The smaller root of \(a(L-a)=T\) differs from \(L/2\) by \(O_d(s^{1/4})\). Round it to the nearest \(a\equiv1\pmod4\), a displacement of at most two. This changes \(a(L-a)\) by \(O_d(s^{1/4})\), since the linear coefficient is the difference of the roots and the quadratic coefficient has absolute value one. Thus \(b=L-a\equiv s\pmod4\), \(c=(ab-s)/2\) is even, \(a,b\sim\sqrt s\) and \(c=t\sqrt s+O_d(s^{1/4})\). Defining \(M=\left(\begin{smallmatrix}a&c\\2&b\end{smallmatrix}\right)\), we have \(M\equiv I\pmod2\) and \(\det M=s\). Let \(S\) have rows \((1,h)\) and \((h,h^2-d)\). Both diagonal entries are odd, so the diagonal entries of \(H=M^\mathsf{T}SM\) have the same parity. The three independent entries of \(H/s\) tend to \((1,\sqrt{d-1},-1)\). Writing \(H=\left(\begin{smallmatrix}A&Y\\Y&C\end{smallmatrix}\right)\), take \(x=(A-C)/2,\ y=Y,\ z=(A+C)/2\). Then \(x^2+y^2-z^2=-\det H=ds^2\), and \((x,y,z)/s\to(1,\sqrt{d-1},0)\). When \(d>1\) all three limiting coordinates have absolute value strictly below \(\sqrt d\).
 
 \subsection{An integral construction}
 
-We give the version checked in Lean. If \(d=k^2\) is a square, use \((ks,0,0)\). Otherwise set \(k=\lfloor\sqrt d\rfloor\ge1\) and
-\[
+If \(d=k^2\) is a square, use \((ks,0,0)\). Otherwise set \(k=\lfloor\sqrt d\rfloor\ge1\) and
+\begin{equation}\label{eq:s8-2}
  L_0=k+1,\quad R=(1+d)(2L_0+1),\quad K=1000R+k+10.
-\]
+\end{equation}
 We may take \(S(d)=\max(4,K^4)\). For even \(s\), the integer \(ds^2\) is a multiple of four and Theorem 1 applies. Suppose \(s\) is odd. Set \(m=\lfloor\sqrt s\rfloor,\ q=\lfloor\sqrt m\rfloor\), so \(q\ge K\). Choose the unique member of \(m+k+2,m+k+3\) as \(L\) satisfying
-\[
+\begin{equation}\label{eq:s8-3}
  L\equiv 1+(s-1)/2+(1-d)\pmod2.
-\]
+\end{equation}
 Put \(D=L^2-s-2km\). From \(m^2\le s<(m+1)^2\) and \((k+3)^2\le m\) we obtain \(0\le D\le 7m\). Set \(j=\lfloor\sqrt D\rfloor\) and choose \(w\in[j,j+3]\) so that \(L-w\equiv1\pmod4\). Define
-\[
+\begin{equation}\label{eq:s8-4}
  a=L-w,\quad b=L+w,\quad c=(ab-s)/2.
-\]
+\end{equation}
 Then \(a\equiv1\pmod4,\ b\equiv s+2(1-d)\pmod4\) and \(c\equiv1-d\pmod2\). For the diagonal form \(\operatorname{diag}(1,-d)\) the upper right entry of the change-of-basis matrix has precisely this parity. We have \(ab-2c=s\).
 
 Put \(E=100(q+k+10)\). Since \(j^2\le7m<7(q+1)^2\), we have \(j\le3(q+1)\), and
-\[
+\begin{equation}\label{eq:s8-5}
  -6j-9\le 2(c-km)=D-w^2\le 2j+1.
-\]
+\end{equation}
 Hence \(|a-m|,|b-m|,|c-km|\le(E-4)/2\). Since \(q\ge K\), we also have \(RE\le200Rq<q^2\le m\).
 
 Write \(F(x,y)=x^2-dy^2\). If \(|i|,|j'|\le L_0\) and \(|x-im|,|y-j'm|\le E\), factoring differences of squares gives
-\[
+\begin{equation}\label{eq:s8-6}
  |F(x,y)-(i^2-dj'^2)m^2|\le (1+d)(2L_0+1)mE<m^2 .
-\]
+\end{equation}
 Thus for \(i^2-dj'^2\ne0\) the value \(F(x,y)\) has the same sign. Apply this to \((x,y)=(a,2),(c,b),(a+c,2+b),(a-c,2-b)\). The corresponding coefficients \(1,k^2-d,(1+k)^2-d,(1-k)^2-d\) have signs positive, negative, positive and negative, respectively. The error bound allows the extra constant 2 in each coordinate.
 
 Set \(A=a^2-4d,\ C=c^2-db^2,\ Y=ac-2db\). The first two signs give \(A>0>C\) and the last two give \(-2Y<A+C<2Y\). Both \(A,C\) are odd. Taking \(x=(A-C)/2,\ z=(A+C)/2\) gives
-\[
+\begin{equation}\label{eq:s8-7}
  x^2+Y^2-z^2=Y^2-AC=d(ab-2c)^2=ds^2.
-\]
+\end{equation}
 Since \(|z|\le x\) and \(|z|\le Y\), all three squares are at most \(ds^2\). This proves the assertion for each fixed square class. For example, \(271803=408^2+350^2-131^2\) satisfies all bounds even though the small region in Section 7 contains no point for this integer.
 
 \section{Reduction to squarefree integers}
@@ -235,9 +235,9 @@ One implication follows by restriction. Conversely write \(n=ds^2\) with \(d\) s
 For an integral form \(A U^2+2YUV+CV^2\) let \(Y^2-AC=d>0\). Its discriminant is \(4d\). If \(A,C\) have the same parity, the inverse coordinate transformation is integral. The following region also controls the sizes and allows all parity patterns.
 
 \textbf{Theorem 7.} If some positive rational \(\lambda\) satisfies
-\[
+\begin{equation}\label{eq:s10-1}
  |A-\lambda|,\ |Y-\lambda|,\ |C+6\lambda|\le\lambda/1000,
-\]
+\end{equation}
 then \(d\) has a bounded representation.
 
 \textbf{Proof.} Apply the indicated integral change of basis \(G\) of determinant one, replacing the coefficient matrix by \(G^\mathsf{T}HG\). Negating the whole form or the middle coefficient preserves \(Y^2-AC\). The last column gives the transformed and adjusted coefficients at the center \((1,1,-6)\).
@@ -258,7 +258,7 @@ The new diagonal entries agree modulo 2. In the three rows their residues are \(
 
 In particular, if \(d=uv\) with \(u>0\) and \(|v-7u|\le u/1000\), then \(d\) is represented. Take \((A,Y,C)=(u,u,u-v)\) and \(\lambda=u\). There is no parity restriction on \(u,v\). For example, \(7013006=1001\cdot7006=2501^2+1003^2-498^2\) is squarefree since \(1001=7\cdot11\cdot13,\ 7006=2\cdot31\cdot113\), and its square-interval remainder is 2 modulo 4.
 
-\textbf{A sufficient condition for hitting the narrow region.} To apply Theorem 7 to all remaining squarefree \(d\), it would suffice that each sufficiently large squarefree \(d\equiv2,3\pmod4\) admit a form of discriminant \(4d\) and a positive rational scale in this region. All integral bases are allowed. Equivalently, for some positive \(A\) find \(Y\) nearby such that \(A\mid Y^2-d\) and \((A,Y,(Y^2-d)/A)\) satisfies the three inequalities. Choosing \(Y=A\) gives the factor-ratio corollary, which does not cover large prime \(d\). Sections 16 and 17 use a wider region. Theorem 6 has already removed the need for uniform distribution over square multipliers.
+\textbf{A sufficient condition for hitting the narrow region.} To apply Theorem 7 to all remaining squarefree \(d\), it would suffice that each sufficiently large squarefree \(d\equiv2,3\pmod4\) admit a form of discriminant \(4d\) and a positive rational scale in this region. All integral bases are allowed. Equivalently, for some positive \(A\) find \(Y\) nearby such that \(A\mid Y^2-d\) and \((A,Y,(Y^2-d)/A)\) satisfies the three inequalities. Choosing \(Y=A\) gives the factor-ratio corollary, which does not cover large prime \(d\). Sections 16 and 17 use a wider region. Theorem 6 handles the square multipliers.
 
 \subsection*{Formalization of Sections 8–10}
 
@@ -266,90 +266,90 @@ Theorem 5 is \texttt{fixed\_\allowbreak{}square\_\allowbreak{}class}. The positi
 
 \section{Principal and nonprincipal forms}
 
-Section 10 allows all integral forms of the given discriminant. We examine how much can be obtained from the principal form \(U^2-dV^2\) alone. Even allowing every integral basis leaves infinitely many squarefree kernels outside this construction.
+Section 10 allows all integral forms of the given discriminant. The principal form \(U^2-dV^2\) gives a construction for one interval of remainders. For infinitely many other squarefree kernels, every integral basis of the principal form misses the required bounds.
 
 \textbf{Theorem 8 (a principal-form construction).} Write \(d=k^2+r\) with \(r\) even and nonnegative, and set \(F(U,V)=U^2+2kUV-rV^2=(U+kV)^2-dV^2\). If an integer \(j\) satisfies
-\[
+\begin{equation}\label{eq:s11-1}
  F(1,j)\ge0,\qquad F(1,j+1)\le0,\qquad F(2,2j+1)\ge0,
-\]
+\end{equation}
 then \(d\) has a bounded representation. In particular, for \(k\ge1,\ k+1\le r,\ 9r\le12k+4\) one may take \(j=1\). This interval imposes no condition on the prime factors of \(d\).
 
 \textbf{Proof.} Use the columns \((1,j),(1,j+1)\) as a new basis for \(F\). The new coefficients are \(A=F(1,j),\ C=F(1,j+1),\ Y=1+k(2j+1)-rj(j+1)\) and the basis has determinant one, so \(Y^2-AC=d\). Both diagonal coefficients are odd and
-\[
+\begin{equation}\label{eq:s11-2}
  A+C-2Y=F(0,1)=-r\le0,\qquad A+C+2Y=F(2,2j+1)\ge0.
-\]
+\end{equation}
 Consequently \((x,y,z)=((A-C)/2,Y,(A+C)/2)\) satisfies \(|z|\le x\) and \(|z|\le y\). Taking \(j=1\) reduces the three hypotheses to \(1+2k-r\ge0,\ 1+4k-4r\le0,\ 4+12k-9r\ge0\), as claimed.
 
 \textbf{Theorem 9 (descent obstruction for the principal form).} Suppose \(k\ge2,\ d=k^2+2\). If \(d=x^2+y^2-z^2\) is a bounded representation, then \(x+z\) cannot equal \(\pm(a^2-db^2)\) for coprime \(a,b\). In particular its matrix
-\[
+\begin{equation}\label{eq:s11-3}
  H=\begin{pmatrix}z+x&y\\ y&z-x\end{pmatrix}
-\]
+\end{equation}
 cannot arise from the principal form or its negative by an integral change of basis of determinant \(\pm1\).
 
 \textbf{Proof.} First classify small odd values on primitive columns. Suppose \(A=a^2-db^2\) is odd and \(|A|\le2k\). Replace \(a,b\) by their absolute values. Among primitive nonnegative columns giving \(A\), minimize \(b\). If \(b=0\), then \(a=1\) and \(A=1\). Otherwise \(b\ge1\). Put \(h=a-kb\). If \(h\le-1\), then \(0\le a\le kb-1\) implies \(A\le-2kb+1-2b^2<-2k\). If \(h=0\), then \(A=-2b^2\) is even. Hence \(h\ge1\).
 
 Using \((k^2+1)^2-dk^2=1\), make the integral substitution
-\[
+\begin{equation}\label{eq:s11-4}
  a'=(k^2+1)a-kdb,\qquad b'=(k^2+1)b-ka=b-kh .
-\]
+\end{equation}
 Its determinant is one, so it preserves primitivity, and expansion gives \(a'^2-db'^2=A\). Minimality gives \(|b-kh|\ge b\). Since \(kh>0\), we obtain \(kh\ge2b\). Therefore
-\[
+\begin{equation}\label{eq:s11-5}
  2k\ge A=2b(kh-b)+h^2\ge bkh+h^2 .
-\]
+\end{equation}
 For \(b\ge2\) the right side exceeds \(2k\), so \(b=1\). Substitution shows that \(h\ge2\) would imply \(A>2k\). Hence \(h=1\) and \(A=2k-1\). The only possible small odd values are \(1,2k-1\).
 
 Each coordinate in a bounded representation has absolute value at most \(k\). If \(|x|=k\) or \(|y|=k\), two squares differ by 2, impossible modulo 4. Also \(z^2\le x^2\), so all absolute values are at most \(k-1\). Checking squares modulo 4 for \(d\equiv2,3\pmod4\) shows that \(x+z\) is odd. Its absolute value is at most \(2k-2\), hence would have to be one if it came from such a column. But then
-\[
+\begin{equation}\label{eq:s11-6}
  2k+1=k^2+2-(k-1)^2\le x^2-z^2=(x+z)(x-z)\le2k-2,
-\]
+\end{equation}
 a contradiction. The first column of a unimodular matrix is primitive, which proves the last assertion.
 
 \textbf{Infinitely many squarefree instances.} Take \(k=18t+1\) for \(1\le t\le T\). Then \(k^2+2\) is odd and is 3 modulo 9. For a prime \(p\ge5\) the congruence \((18t+1)^2\equiv-2\pmod{p^2}\) has at most two residue classes. There are at most two roots modulo \(p\), and at each the derivative \(36(18t+1)\) is a unit. Substituting \(t+pj\) gives a unique lift. The number of parameters with a square factor is therefore at most
-\[
+\begin{equation}\label{eq:s11-7}
  \sum_{5\le p\le18T+2}2(T/p^2+1)
  \le T/2+2\pi(18T+2).
-\]
+\end{equation}
 We used \(\sum_{m\ge5}1/m^2\le\sum_{m\ge5}1/(m(m-1))=1/4\) and the upper bound \(p^2\le k^2+2\) on the possible primes \(p\). By Section 4 at least \(T/2-O(T/\log T)\) parameters yield squarefree kernels. Each admits the explicit representation
-\[
+\begin{equation}\label{eq:s11-8}
  (18t+1)^2+2=(18t)^2+(6t+2)^2-(6t-1)^2
-\]
+\end{equation}
 with all three squares bounded. Thus Theorem 9 rules out the principal form for infinitely many represented squarefree kernels. A prime example is \(443=21^2+2=12^2+18^2-5^2\), whose primality follows by trial division up to 21.
 
-\textbf{Scope.} Theorem 8 is independent of factorization, and Theorem 9 explains why all form classes are needed in Section 10. For \(k\ge4\), if \(2k+1\) is composite then Theorem 4 already represents \(k^2+2\) since \(k^2+2-(k-1)^2=2k+1\). When \(2k+1\) is prime this argument stops. Section 17 counts reduced states across all classes.
+For \(k\ge4\), if \(2k+1\) is composite then Theorem 3 with \(j=1\) represents \(k^2+2\) since \(k^2+2-(k-1)^2=2k+1\). Section 17 counts reduced states across all classes.
 
 The constructions and descent are formalized in \texttt{consecutive\_\allowbreak{}shears}, \texttt{middle\_\allowbreak{}remainders}, \texttt{small\_\allowbreak{}odd\_\allowbreak{}principal\_\allowbreak{}norm} and \texttt{principal\_\allowbreak{}obstruction}. The composite criterion is \texttt{offset\_\allowbreak{}two\_\allowbreak{}composite}; \texttt{nonprincipal\_\allowbreak{}example} verifies 443. The squarefree parameter count is proved above.
 
 \section{Congruence windows and two low frequencies}
 
-Assume \(k^2<d<(k+1)^2\) and \(k\ge0\). The difficult squarefree class has \(d-k^2\equiv2\pmod4\).
+Assume \(k^2<d<(k+1)^2\) and \(k\ge0\). Theorem 1 leaves the squarefree integers satisfying \(d-k^2\equiv2\pmod4\).
 
 \textbf{Theorem 10 (wide window).} Let \(u\ge3\) be odd with \(2u\le k\). If an integer \(k-u+2\le x\le k\) satisfies \(u\mid d-x^2\) and \(x,d\) have opposite parity, then \(d\) has a bounded representation.
 
 \textbf{Proof.} Set \(v=(d-x^2)/u\), a positive odd integer. From \(d\le k^2+2k\) we obtain
-\[
+\begin{equation}\label{eq:s12-1}
  d-x^2\le k^2+2k-(k-u+2)^2=u(2k-u)-2k+4u-4\le u(2k-u).
-\]
+\end{equation}
 Hence \(v+u\le2k\), and \(y=(v+u)/2,z=(v-u)/2\) works. Two certificates are
-\[
-443=18^2+12^2-5^2,\qquad271803=518^2+252^2-245^2.
-\]
+\begin{equation}\label{eq:s12-2}
+443=18^2+12^2-5^2,\qquad271803=518^2+252^2-245^2,
+\end{equation}
 both with \(u=7\).
 
 \textbf{Theorem 11 (full geometric window).} For any positive odd \(u\), if \(|u-k-1|\le x\le k\) and the congruence and parity conditions above hold, there is a bounded representation. Moreover, for \(d\equiv2,3\pmod4\) the following condition is necessary and sufficient:
-\[
+\begin{equation}\label{eq:s12-3}
  \exists\text{ odd }1\le u\le k,\quad
  \exists x\in[k+1-u,k]\cap\mathbb Z,\qquad
  x^2\equiv d\pmod u,\quad x\not\equiv d\pmod2.
-\]
+\end{equation}
 
 \textbf{Sufficiency.} If \(u+v>2k\) then parity gives \(u+v\ge2k+2\). Thus
-\[
+\begin{equation}\label{eq:s12-4}
  d=x^2+uv\ge x^2+(k+1)^2-(u-k-1)^2\ge(k+1)^2,
-\]
+\end{equation}
 a contradiction. \textbf{Necessity.} Take absolute values in a bounded representation. Then \(x,y\ge z\) and \(x,y,z\le k\). Set \(u=y-z\). Since \(d\) is nonsquare, \(u>0\). In both residue classes \(y,z\) have opposite parity, as do \(x,d\). From
-\[
+\begin{equation}\label{eq:s12-5}
  (x+y-z)^2-d=2(x-z)(y-z)\ge0
-\]
+\end{equation}
 and \(d>k^2\) we get \(x+u\ge k+1\). Thus the point lies in the stated window. Exhausting the full window of Theorem 11 decides representability.
 
 \textbf{Two useful moduli.} If \(u\mid k+1\) with \(1<u\le k+1\) odd, a single nonzero root \(t\in[1,u-1]\) suffices. Of \(x=k+1-t\) and \(k+1-u+t\) both are roots in the interval of Theorem 11 and one has the required parity. For odd moduli near \(k\) with \(u\le k+1\), choose the correct parity among \(t,u-t\). It suffices to avoid \([1,k-u]\). In particular, any nonzero root modulo the odd member of \(k,k+1\) gives a representation.
@@ -357,20 +357,20 @@ and \(d>k^2\) we get \(x+u\ge k+1\). Thus the point lies in the stated window. E
 \subsection{Two low frequencies and the Chinese remainder theorem}
 
 Put \(c_u=k+1-u/2\), let \(r\) range over eligible roots modulo \(2u\), including the parity condition, and set \(\theta=\pi(r-c_u)/u\). Intersecting the open half-period
-\[
+\begin{equation}\label{eq:s12-6}
  c_u-u/2<x<c_u+u/2
-\]
+\end{equation}
 with the integers gives the closed interval \([k-u+2,k]\). Thus a representative hits the window of Theorem 10 exactly when \(\cos\theta>0\). The polynomial \(P=(\cos\theta-1/4)(1+\cos\theta)\) is a sufficient test, and the lattice argument removes the original restriction \(u\ge13\). Another choice is
-\[
+\begin{equation}\label{eq:s12-7}
  P_0=\cos\theta(1+\cos\theta)=\tfrac12+\cos\theta+\tfrac12\cos(2\theta).
-\]
+\end{equation}
 Termwise \(P_0-P=(1+\cos\theta)/4\ge0\), and \(P_0>0\) detects a hit by an individual root. With nonnegative weights, positivity of either sum suffices. Negative terms from other roots can cancel a hit.
 
 For squarefree \(d\) and odd \(u=\prod q\), with the \(q\) pairwise coprime prime powers, the Chinese remainder theorem gives an exact root sum. Choose \(e\in\{0,1\}\) of parity opposite to \(d\). At \(q=p^a\) with \(p\nmid d\), the full set is empty if there is no local root. Otherwise the local roots are \(\pm t_q\), since there are at most two modulo \(p\) and the derivative is a unit. If \(p\mid d\), the only root for \(a=1\) is zero and for \(a\ge2\) there are none. For a nonempty set write \(b_q\) for the inverse of \(2u/q\) modulo \(q\). Expanding by local factors gives, for \(h=1,2\),
-\[
+\begin{equation}\label{eq:s12-8}
  \sum_r \cos(h\theta)=(-1)^{eh}\cos(\pi h c_u/u)
  \prod_{q:\,p\nmid d}2\cos(2\pi h b_qt_q/q).
-\]
+\end{equation}
 The first sign comes from the coordinate modulo 2 and is retained also for even squarefree \(d\).
 
 There is also a gap criterion. On the circle of length \(2u\), reversing a local sign gives a fixed even step. Orient the signs so that the short arcs have lengths \(a_i\) in \((0,u)\). Up to translation the roots are their subset sums. If \(\sum_i a_i>u\), take the shortest prefix whose sum exceeds \(u\). Its sum \(S<2u\). The increasing partial sums from zero to \(S\) have gaps smaller than \(u\), including the closing gap \(2u-S\), which is also smaller than \(u\). Every open half-period thus contains a root. If the total is at most \(u\), the subset sums lie in a closed half-period and a suitably placed open half-period can be empty. The actual center determined by \(k\) can still give a hit. Lean verifies the two-factor sufficient condition as \texttt{four\_\allowbreak{}root\_\allowbreak{}window}.
@@ -397,7 +397,7 @@ No roots, unrepresented & 0 & 0 & 12 \\
 \end{tabular}\end{adjustbox}
 \end{center}
 
-The next table separates the constant, first and second harmonics and the number of actual hits. The additional input \(271803\) is not squarefree. The certificate for \(443\) uses 7, outside the tested range.
+The table gives the contributions of the first two harmonics alongside the constant term and the observed hit count. It includes the square multiple \(271803=3\cdot301^2\). The certificate for \(443\) uses 7, outside the tested range.
 
 \begin{center}\small
 \begin{adjustbox}{max width=\linewidth}\begin{tabular}{@{}lrrrrr@{}}
@@ -429,24 +429,24 @@ Even two independent sign choices can miss the window for a given modulus. For \
 
 Prescribe \(d\) to be a nonzero quadratic nonresidue modulo each \(p\in S\) and prescribe \(d\equiv(b^a-2)^2\pmod q\), a nonzero residue. Impose \(d\equiv3\pmod4\) in the odd case and \(d\equiv2\pmod4\) in the even case. The Chinese remainder theorem gives one class modulo the fixed integer \(L=4q\prod_{p\in S}p\). In each interval \((k^2,(k+1)^2)\) it contains \(M=2k/L+O(1)\) candidate integers. For any \(p^2\) with \(p\nmid L\), at most \(M/p^2+1\) candidates are divisible by that square, and only \(p\le k+1\) can occur. By the prime-counting estimate of Section 4 and \(\sum_{p\ge5}p^{-2}\le1/4\), at most \(M/4+O(k/\log k)\) candidates are removed. Since \(L\) is fixed, squarefree candidates remain for all sufficiently large parameters. For \(p\mid L\) the prescribed conditions already exclude \(p^2\mid d\). Each surviving \(d\) satisfies the first assertion. Moreover, \(x=k-1\) has the required parity and satisfies \(x^2\equiv d\pmod q\). For sufficiently large \(m\) we have \(2q\le k\), and \(x\) lies in the wide window for \(q\). This proves the second assertion.
 
-For example, with \(U=9,H=3\), both \(983=24^2+24^2-13^2\) and \(1202=27^2+27^2-16^2\) admit hits at \(u=11\), although all the indicated small moduli, upper-end moduli and aligned divisors are rootless. Theorem 12 rules out a shortcut of fixed width. The intermediate moduli remain available.
+For example, with \(U=9,H=3\), both \(983=24^2+24^2-13^2\) and \(1202=27^2+27^2-16^2\) admit hits at \(u=11\), although all the indicated small moduli, upper-end moduli and aligned divisors are rootless. Theorem 12 rules out a shortcut of fixed width. In both examples the successful modulus lies between the two excluded ranges.
 
-\textbf{Formal verification of the windows.} Lean checks wide\_\allowbreak{}window, window\_\allowbreak{}examples, half\_\allowbreak{}period\_\allowbreak{}window, geometric\_\allowbreak{}window, geometric\_\allowbreak{}window\_\allowbreak{}iff, aligned\_\allowbreak{}divisor\_\allowbreak{}window, near\_\allowbreak{}top\_\allowbreak{}root, top\_\allowbreak{}modulus, four\_\allowbreak{}root\_\allowbreak{}window and fifteen\_\allowbreak{}window. The theorem statement\_\allowbreak{}iff\_\allowbreak{}window combines the reductions into an equivalence between the original assertion and a geometric-window hit for every sufficiently large difficult squarefree kernel. The trigonometric expansion, the general CRT subset-sum argument and the sieve for the infinite families in Theorem 12 are proved here on paper. The equivalence also shows that the original assertion implies a genuine hit in Theorem 11 for each sufficiently large remaining squarefree \(d\). Positivity of the frequency sum and coverage of every center by a single CRT group are stronger sufficient conditions.
+The Lean equivalence \texttt{statement\_\allowbreak{}iff\_\allowbreak{}window} identifies the main theorem with a geometric-window hit at every sufficiently large squarefree kernel left by Theorem 1. The Fourier expansion, the general subset-sum argument and the sieve in Theorem 12 are paper proofs.
 
 \section{Diagonal representations and prime discriminants}
 
 Squarefree kernels can be distinguished according to whether the two positive squares can be equal. This subproblem admits an exact congruence criterion. For primes, it leaves only the residue class three modulo eight to consider.
 
 \textbf{Theorem 13.} Let \(d>0\). If \(r^2\equiv2\pmod d\) is soluble, there exist integers \(a,b\) such that
-\[
+\begin{equation}\label{eq:s13-1}
  d=2b^2-a^2,\qquad a^2,b^2\le d .
-\]
+\end{equation}
 When \(d\) is squarefree, the converse holds as well.
 
 \textbf{Proof.} For a square \(d=k^2\) take \(a=b=k\). Otherwise set \(k=\lfloor\sqrt d\rfloor\). The grid \(0\le i,j\le k\) has \((k+1)^2>d\) points. Apply the pigeonhole principle to \((i,j)\mapsto i-rj\pmod d\). The difference \((a,b)\) of two distinct points satisfies
-\[
+\begin{equation}\label{eq:s13-2}
  |a|,|b|\le k,\qquad d\mid a^2-2b^2.
-\]
+\end{equation}
 Since \(-2d<a^2-2b^2<d\), it suffices to exclude zero. If \(a^2=2b^2\), then \(a\) is even, and substitution shows that \(b\) is even. Dividing both coordinates by two gives infinite descent unless both vanish, contrary to the choice of distinct points. Hence \(a^2-2b^2=-d\), and the bounds on the difference vector also give the required square bounds.
 
 Conversely, suppose \(d=2b^2-a^2\) is squarefree. A prime dividing both \(b,d\) would divide \(a\) and hence its square would divide \(d\). Thus \(b\) is invertible modulo \(d\), and \(ab^{-1}\) is the desired root. For \(d=1\) the congruence is automatic.
@@ -454,41 +454,41 @@ Conversely, suppose \(d=2b^2-a^2\) is squarefree. A prime dividing both \(b,d\) 
 \textbf{Theorem 14.} Every prime congruent to seven modulo eight has the bounded diagonal representation of Theorem 13. Every prime outside the class three modulo eight has a bounded representation in the original problem.
 
 \textbf{Proof.} Two further conclusions follow from the same grid argument. If \(r^2\equiv-c\pmod d\) with \(c=1\) or 2, then \(d=A^2+cB^2\) has an integral solution. For a square take \(B=0\). Otherwise the nonzero difference vector satisfies
-\[
+\begin{equation}\label{eq:s13-3}
  0<a^2+cb^2<(1+c)d,\qquad d\mid a^2+cb^2 .
-\]
+\end{equation}
 A quotient of one proves the assertion. The only remaining possibility is \(c=2\) and quotient two. Then \(a\) is even and \(d=b^2+2(a/2)^2\).
 
 Now take a prime \(p\equiv7\pmod8\). Squares modulo eight are 0, 1 and 4. Checking the residues shows that neither \(a^2+b^2\) nor \(a^2+2b^2\) can be seven modulo eight. The preceding argument therefore excludes square roots modulo \(p\) of \(-1,-2\). Put \(m=(p-1)/2\). On \([-m,m]\) send each nonnegative \(i\) to \(i^2\pmod p\) and each negative \(i\) to \(-i^2\pmod p\). Two distinct inputs in the same half cannot have the same square, since the prime \(p\) would divide their difference or sum. A collision between nonzero inputs in opposite halves would give a square root of \(-1\). Only zero maps to zero. Thus these \(p\) values exhaust the classes modulo \(p\). In particular 2 occurs, and since \(-2\) has no square root, 2 has one. Apply Theorem 13. The corollary to Theorem 1 covers primes congruent to one modulo four, and \(2=1^2+1^2-0^2\) covers the prime two.
 
 The same argument explains the case of a prime \(p\equiv3\pmod8\). Reduction modulo four excludes a sum of two squares, so \(-1\) again has no square root. Reduction modulo eight excludes \(2b^2-a^2=p\), so Theorem 13 excludes a square root of 2. The preceding enumeration now gives a square root of \(-2\) and hence \(p=a^2+2b^2\). Take \(a,b\ge0\). If \(2a\le b\), the identity
-\[
+\begin{equation}\label{eq:s13-4}
  p=(a+b)^2+(a-b)^2-a^2
-\]
-gives a bounded representation, since \((a+b)^2\le a^2+2b^2\) is equivalent to \(2a\le b\) when \(b>0\). This condition can fail for primes. For example, the decomposition \(443=21^2+2\cdot1^2\) does not give the bound directly. Section 11 supplies another representation.
+\end{equation}
+gives a bounded representation, since \((a+b)^2\le a^2+2b^2\) is equivalent to \(2a\le b\) when \(b>0\). For \(443=21^2+2\cdot1^2\) the larger square would be \(22^2>443\). Section 11 gives \(443=12^2+18^2-5^2\).
 
 \textbf{Theorem 15.} The positive integers admitting bounded diagonal representations are closed under multiplication.
 
 \textbf{Proof.} Every solution of \(n=2y^2-z^2>0\) can be reduced to a bounded one. First take absolute values. If \(y^2\le n\), then \(z^2=2y^2-n\le n\) and the solution is bounded. Otherwise \(y<z<2y\). Replace the pair by
-\[
+\begin{equation}\label{eq:s13-5}
  (y',z')=(|3y-2z|,|3z-4y|)
-\]
+\end{equation}
 which preserves \(2y'^2-z'^2=n\) and satisfies \(y'<y\). Strict descent of a nonnegative integer terminates at a bounded solution. Now suppose \(m=2v^2-w^2\) and put \(A=zw+2yv,\ B=zv+yw\). Direct expansion gives
-\[
+\begin{equation}\label{eq:s13-6}
  nm=A^2-2B^2=2(A+B)^2-(A+2B)^2 .
-\]
+\end{equation}
 and reduction gives the bound. For example, \(7\cdot23\cdot31=4991=2\cdot50^2-3^2\).
 
-\textbf{A limitation for composite integers.} The primality assumption in Theorem 14 matters. Let \(k=294t+15\) and \(n=k^2+6\) for integers \(t\ge0\). Each \(n\) is seven modulo eight, and
-\[
+\textbf{A limitation for composite integers.} Let \(k=294t+15\) and \(n=k^2+6\) for integers \(t\ge0\). Each \(n\) is seven modulo eight, and
+\begin{equation}\label{eq:s13-7}
  n=(k-1)^2+(42t+6)^2-(42t-1)^2
-\]
+\end{equation}
 is a bounded representation. On the other hand, \(n\equiv6\pmod9\) and \(n\equiv35\pmod{49}\). A representation by \(a^2+b^2\) or \(2b^2-a^2\) would force both coordinates to be divisible by three upon reduction modulo three, contradicting the residue modulo nine. A representation by \(a^2+2b^2\) would force both coordinates to be divisible by seven because \(-2\) is a quadratic nonresidue modulo seven. This contradicts the residue modulo 49. The first term \(231=3\cdot7\cdot11=14^2+6^2-1^2\) is already squarefree.
 
 Infinitely many terms of this sequence are squarefree. For \(1\le t\le T\), none of the squares of 2, 3 and 7 divides \(n\). For every other prime \(p\), the substitution \(k=294t+15\) is invertible modulo \(p^2\). The polynomial \(k^2+6\) has at most two roots modulo \(p\), and its derivative \(2k\) is invertible at each root. Hence the number of parameters to discard is at most
-\[
+\begin{equation}\label{eq:s13-8}
  \sum_{5\le p\le294T+16}2(T/p^2+1)\le T/2+2\pi(294T+16).
-\]
+\end{equation}
 By the elementary prime-counting bound of Section 4 this is \(T/2+o(T)\). Thus arbitrarily large difficult squarefree kernels can evade all three binary forms simultaneously.
 
 \textbf{Formal verification of the binary constructions.} diagonal\_\allowbreak{}of\_\allowbreak{}root\_\allowbreak{}two and squarefree\_\allowbreak{}diagonal\_\allowbreak{}iff check Theorem 13 and its converse. prime\_\allowbreak{}seven\_\allowbreak{}mod\_\allowbreak{}eight and primes\_\allowbreak{}outside\_\allowbreak{}three check Theorem 14. prime\_\allowbreak{}three\_\allowbreak{}mod\_\allowbreak{}eight and binary\_\allowbreak{}sector supply the binary decomposition and its sector for primes congruent to three modulo eight. bounded\_\allowbreak{}diagonal\_\allowbreak{}mul checks Theorem 15. mixed\_\allowbreak{}square\_\allowbreak{}interval checks the explicit representations and the exclusion of all three binary forms. The count of squarefree parameters is proved on paper. Section 17 supplies an existence argument for each remaining prime or mixed squarefree kernel.
@@ -496,9 +496,9 @@ By the elementary prime-counting bound of Section 4 this is \(T/2+o(T)\). Thus a
 \section{Bounded points from binary decompositions}
 
 \textbf{Theorem 16.} Suppose \(b,c\ge0\), \(d=a^2+2b^2\) and \(a^2=2c^2-e^2\). Then
-\[
+\begin{equation}\label{eq:s14-1}
  d=(c+b)^2+(c-b)^2-e^2 .
-\]
+\end{equation}
 All three squares are at most \(d\) if and only if \(|c-b|\ge |e|\).
 
 \textbf{Proof.} Expansion gives the identity. The bound \((c+b)^2\le d\) on the larger positive square is equivalent to \(e^2\le(c-b)^2\). Since \((c-b)^2\le(c+b)^2\), the same condition gives the other two bounds.
@@ -510,39 +510,39 @@ A sequence of potential factors can be generated in advance. Start from \((q,s)=
 \section{All primitive indefinite forms and an oriented open set}
 
 Fix squarefree \(d\equiv2,3\pmod4\). By definition \(4d\) is a positive fundamental discriminant. Every integral quadratic form of discriminant \(4d\) can be written as
-\[
+\begin{equation}\label{eq:s15-1}
  F(U,V)=AU^2+2YUV+CV^2,\qquad Y^2-AC=d .
-\]
+\end{equation}
 Every such form is primitive. An odd prime dividing all its coefficients would have its square dividing \(d\), and if \(A,C\) were both even, then \(d\equiv Y^2\pmod4\). We include all classes, genera and parities of the diagonal coefficients.
 
 \subsection{Orbits and integral bases}
 
 In the upper half-plane \(\mathbb H\) the oriented geodesic of \(F\) lies on
-\[
+\begin{equation}\label{eq:s15-2}
  A|z|^2+2Y\operatorname{Re}z+C=0 .
-\]
+\end{equation}
 Since \(d\) is nonsquare, \(A\ne0\). The semicircle has center \(-Y/A\) and radius \(\sqrt d/|A|\). Orient it from \((-Y-\sqrt d)/A\) to \((-Y+\sqrt d)/A\). Replacing the form by \(-F\) reverses the orientation. For \(g=\left(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\right)\in\mathrm{SL}_2(\mathbb Z)\) the change from \(F\) to \(F(aU+bV,cU+eV)\) sends the geodesic to its image under \(g^{-1}\). For the underlying semicircle, substitute \(g z\) in the equation and multiply by \(|cz+e|^2\). To check the orientation, given \(T^2-dv^2=1,\ T,v>0\) consider the matrix
-\[
+\begin{equation}\label{eq:s15-3}
  \begin{pmatrix}T-Yv&-Cv\\Av&T+Yv\end{pmatrix}
-\]
+\end{equation}
 Its eigenvalue on the terminal eigenline is \(T+v\sqrt d>1\), so the terminal point is attracting. The change of basis acts by \(g^{-1}(\cdot)g\), as direct multiplication of the traceless part shows. Thus changing the integral basis preserves the oriented orbit in \(X=\mathrm{PSL}_2(\mathbb Z)\backslash T^1\mathbb H\).
 
-Here are elementary proofs of the Pell solution and of finiteness. For each integer \(Q\ge1\), distribute the fractional parts of \(j\sqrt d\), for \(0\le j\le Q\), among \(Q\) equal intervals. This gives \(1\le q\le Q\) and \(|p-q\sqrt d|\le1/Q\). Irrationality of \(\sqrt d\) makes the resulting \(q\) unbounded. The nonzero integers \(p^2-dq^2\) have absolute value at most \(2\sqrt d+1\). By the infinite pigeonhole principle choose two distinct positive elements \(p_i+q_i\sqrt d\) of the same norm \(m\) whose corresponding coordinates agree modulo \(|m|\). Dividing the larger by the smaller gives an element \(T+v\sqrt d>1\) of norm one. Multiplying by the conjugate of the denominator and dividing by \(m\) shows that its two coefficients are integers. The matrix above therefore gives a closed orbit of translation length \(2\log(T+v\sqrt d)\). Indeed, conjugation to the axis from zero to infinity gives a dilation in height by \((T+v\sqrt d)^2\). Count each orbit once with its least period. A least positive period exists because bounded translation length permits only finitely many integral traces.
+To obtain a positive Pell solution, approximate \(\sqrt d\) by rationals. For each integer \(Q\ge1\), distribute the fractional parts of \(j\sqrt d\), for \(0\le j\le Q\), among \(Q\) equal intervals. This gives \(1\le q\le Q\) and \(|p-q\sqrt d|\le1/Q\). Irrationality of \(\sqrt d\) makes the resulting \(q\) unbounded. The nonzero integers \(p^2-dq^2\) have absolute value at most \(2\sqrt d+1\). By the infinite pigeonhole principle choose two distinct positive elements \(p_i+q_i\sqrt d\) of the same norm \(m\) whose corresponding coordinates agree modulo \(|m|\). Dividing the larger by the smaller gives an element \(T+v\sqrt d>1\) of norm one. Multiplying by the conjugate of the denominator and dividing by \(m\) shows that its two coefficients are integers. The matrix above therefore gives a closed orbit of translation length \(2\log(T+v\sqrt d)\). Indeed, conjugation to the axis from zero to infinity gives a dilation in height by \((T+v\sqrt d)^2\). Count each orbit once with its least period. A least positive period exists because bounded translation length permits only finitely many integral traces.
 
-Each axis has a representative passing through \(|\operatorname{Re}z|\le1/2,\ |z|\ge1\). For a point on the axis, first maximize the imaginary part in its modular orbit by minimizing, over coprime \(c,e\), the quantity \(|cz+e|>0\). Then translate horizontally by an integer. If \(|z|<1\), inversion would increase the imaginary part once more. In this region \(y=\operatorname{Im}z\ge\sqrt3/2\). The radius gives \(|A|\le\sqrt d/y\), the semicircle equation gives \(|Y+A\operatorname{Re}z|\le\sqrt d\), and \(AC=Y^2-d\) bounds \(C\). Thus only finitely many oriented orbits occur for each discriminant. Write \(L_d\) for the sum of their least periods. Summing arclength along the orbits and dividing by \(L_d\) defines the probability measure \(\mu_d\), with each orbit weighted by its length.
+Each axis has a representative passing through \(|\operatorname{Re}z|\le1/2,\ |z|\ge1\). For a point on the axis, first maximize the imaginary part in its modular orbit by minimizing, over coprime \(c,e\), the quantity \(|cz+e|>0\). Then translate horizontally by an integer. If \(|z|<1\), inversion would increase the imaginary part once more. In this region \(y=\operatorname{Im}z\ge\sqrt3/2\). The radius gives \(|A|\le\sqrt d/y\), the semicircle equation gives \(|Y+A\operatorname{Re}z|\le\sqrt d\), and \(AC=Y^2-d\) bounds \(C\). Thus only finitely many oriented orbits occur for each discriminant. Write \(\ell_d\) for the sum of their least periods. Summing arclength along the orbits and dividing by \(\ell_d\) defines the probability measure \(\mu_d\), with each orbit weighted by its length.
 
 \subsection{An open set certified by integer inequalities}
 
 Set \(M=100000\) and take the two disjoint open intervals
-\[
+\begin{equation}\label{eq:s15-4}
  I_-=(-364576,-364575)/M,\qquad I_+=(164575,164576)/M.
-\]
+\end{equation}
 In \(T^1\mathbb H\) take the unit tangent vectors with initial endpoint in \(I_-\), terminal endpoint in \(I_+\) and current point at hyperbolic arclength less than \(1/10\) from the apex. Denote their image by \(U\subset X\). The endpoints and arclength along the axis are continuous local coordinates, since the center and radius are the half-sum and half-difference of the endpoints. The set is open. Its closure is compact because the endpoints are bounded and separated and the arclength is bounded. The form \((1,1,-6)\) has endpoints \(-1\pm\sqrt7\) in the prescribed intervals and its apex satisfies the arclength condition. Thus \(U\) is nonempty and has positive Liouville volume.
 
 \textbf{Theorem 17.} For each such \(d\), we have \(\mu_d(U)>0\) if and only if there is an integral form \((A,Y,C)\) with \(Y^2-AC=d\) and \(A>0\) such that the values of \(F(n,M)\) at
-\[
+\begin{equation}\label{eq:s15-5}
  n=-364576,-364575,164575,164576
-\]
+\end{equation}
 have respective signs \(+,-,-,+\). Every such hit gives a bounded representation.
 
 \textbf{Proof.} The sign conditions put one root of the upward-opening quadratic in each interval. Its oriented axis runs from left to right, and the apex supplies a hit. Conversely, lift a hit in the quotient to a tangent vector in the open set upstairs. The lifted orbit differs by an integral change of basis, so its coefficients are integral. The order of the oriented endpoints ensures \(A>0\). Continuity of the flow gives a positive interval of arclength whenever an orbit meets the open set, proving the equivalence with positive mass.
@@ -552,50 +552,50 @@ To verify the coordinate bounds, the sum and product of the roots are \(-2Y/A\) 
 \subsection{Cusp mass for the packet and escape for one orbit}
 
 Denote the image in the quotient of the standard cusp of height \(y>H>1\) by \(\mathcal C_H\). Its lifts are disjoint cusp neighborhoods. Within the standard component only integral translations identify points, since a matrix with lower-left entry \(c\ne0\) satisfies \(\operatorname{Im}(gz)=y/|cz+e|^2\le1/y\). Put
-\[
+\begin{equation}\label{eq:s15-6}
  \rho_d(A)=\#\{r\bmod A:r^2\equiv d\pmod A\}.
-\]
+\end{equation}
 For the full set of oriented orbits we have the exact formula
-\[
- L_d\,\mu_d(\mathcal C_H)
+\begin{equation}\label{eq:s15-7}
+ \ell_d\,\mu_d(\mathcal C_H)
  =4\sum_{1\le A<\sqrt d/H}\rho_d(A)\,
        \operatorname{arcosh}\!\left(\frac{\sqrt d}{AH}\right).
-\]
+\end{equation}
 Indeed, each rightward arc in the standard cusp is determined by \(A>0\) and \(Y\bmod A\), with \(C=(Y^2-d)/A\). An integral translation changes \(Y\) by a multiple of \(A\). The radius is \(R=\sqrt d/A\). At hyperbolic arclength \(s\) from the apex the height is \(R/\cosh s\), as follows from the parametrization \((x_0+R\tanh s,R/\cosh s)\). Hence the arc has length \(2\operatorname{arcosh}(R/H)\). Negating the form pairs the leftward and rightward arcs. A lifted tangent vector, its orientation and the discriminant determine the form uniquely. Only integral translations identify arcs within the same cusp lift, and no nonzero translation fixes a semicircle. Thus the count uses each arc exactly once per least period.
 
-By squarefreeness the root count at an odd prime power is at most two, including primes dividing \(d\) as in Section 7. At two there is one root modulo two and none modulo four. Hence \(\rho_d(A)\le\tau(A)\), where \(\tau\) counts divisors. Put \(B=\sqrt d/H\ge1\). By \(\sum_{A\le x}\tau(A)\le x(1+\log x)\) and \(\operatorname{arcosh}(B/A)\le\log(2B/A)\), partial summation bounds the right side by \(O(B\log(2B))\). For the term \(\log(B/A)\), integrate \(\int_1^B(\sum_{A\le t}\tau(A))\,dt/t\). This bounds unnormalized arclength. Escape proportions for a fixed \(H\) and large \(d\) also involve the denominator \(L_d\).
+By squarefreeness the root count at an odd prime power is at most two, including primes dividing \(d\), by the local root calculation in Section 12.1. At two there is one root modulo two and none modulo four. Hence \(\rho_d(A)\le\tau(A)\), where \(\tau\) counts divisors. Put \(B=\sqrt d/H\ge1\). By \(\sum_{A\le x}\tau(A)\le x(1+\log x)\) and \(\operatorname{arcosh}(B/A)\le\log(2B/A)\), partial summation bounds the right side by \(O(B\log(2B))\). For the term \(\log(B/A)\), integrate \(\int_1^B(\sum_{A\le t}\tau(A))\,dt/t\). This bounds unnormalized arclength. Escape proportions for a fixed \(H\) and large \(d\) also involve the denominator \(\ell_d\).
 
 \textbf{Complete escape for a principal orbit.} Take \(d=k^2+2\) and let \(k\to\infty\) along the infinite squarefree subsequence constructed in Section 11. The period of the principal form \((1,0,-d)\) is at most
-\[
+\begin{equation}\label{eq:s15-8}
  2\log(k^2+1+k\sqrt d)=4\log k+O(1).
-\]
+\end{equation}
 There is a cusp arc with \(A=1\). Changing basis by the columns \((k,1),(-1,0)\) gives another arc on the same orbit with \(A=-2\). Their horizontal velocities in the standard component have opposite signs, so no integral translation identifies them. For fixed \(H>1\) their total length in the cusp is
-\[
+\begin{equation}\label{eq:s15-9}
  2\operatorname{arcosh}(\sqrt d/H)
  +2\operatorname{arcosh}(\sqrt d/(2H))
  =4\log k+O_H(1).
-\]
-Consequently the normalized mass of this single orbit tends to one in every fixed cusp neighborhood. This calculation concerns one orbit in the packet defining \(\mu_d\). Closedness of the individual orbits cannot supply uniform tightness.
+\end{equation}
+Consequently the normalized mass of this single orbit tends to one in every fixed cusp neighborhood. The measures on these individual closed orbits thus escape to the cusp.
 
 \subsection{The distribution statement required by this approach}
 
-For the fixed \(U\), the qualitative input would be that every sufficiently large remaining fundamental discriminant \(4d\) satisfies \(\mu_d(U)>0\). This requires neither a rate nor a uniform lower bound on positive masses. For a limiting-measure contradiction, it would suffice that every bad subsequence have a vague limit point of positive mass on \(U\). A nonnegative continuous function compactly supported in \(U\) with positive integral against that limit would contradict vanishing along the subsequence. Equidistribution of the packets towards Liouville probability measure would imply the desired conclusion. This section does not assume such a distribution result.
+For the fixed \(U\), the qualitative input would be that every sufficiently large remaining fundamental discriminant \(4d\) satisfies \(\mu_d(U)>0\). For a limiting-measure contradiction, it would suffice that every bad subsequence have a vague limit point of positive mass on \(U\). A nonnegative continuous function compactly supported in \(U\) with positive integral against that limit would contradict vanishing along the subsequence. Equidistribution of the packets towards Liouville probability measure would imply the desired conclusion.
 
-There are two issues. First, normalized mass could escape to the cusp along a bad subsequence. The formula above identifies the arithmetic ratio to estimate. Second, even a nonzero flow-invariant limit could be supported outside \(U\). For example, the closed packet of discriminant eight gives a compactly supported invariant probability measure, yet \(d=2\) cannot satisfy the four sign tests. They force \(A\ge1,C\le-5A\) and hence \(Y^2-AC\ge5\). This fixed example shows the limitation of invariance and compactness alone. The cusp formula retains only radii and root counts, whereas \(U\) also restricts the centers. Estimates averaged over discriminants can allow a sparse exceptional subsequence.
+Along a subsequence the normalized mass may escape to the cusp, or a nonzero invariant limit may be supported outside \(U\). For example, the closed packet of discriminant eight gives a compactly supported invariant probability measure, yet \(d=2\) cannot satisfy the four sign tests. They force \(A\ge1,C\le-5A\) and hence \(Y^2-AC\ge5\). The cusp formula retains only radii and root counts, whereas \(U\) also restricts the centers. Estimates averaged over discriminants can allow a sparse exceptional subsequence.
 
 For the intersection problem one can eliminate the zero limit by changing the normalization. Set \(K_H=X\setminus\mathcal C_H\). For \(H>1\) this set is compact, since the standard region is truncated in height and the direction fiber is a circle. Each periodic orbit spends positive arclength in \(K_H\). Indeed, the intersection of any lifted axis with each lifted cusp component is connected, so successive arcs lie in different components. Move the first component to \(y>H\). All other components lie below \(1/H\) because a nontranslation satisfies \(\operatorname{Im}(gz)\le1/\operatorname{Im}(z)\). Every connecting curve satisfies \(ds\ge |dy|/y\). Thus at least \(2\log H\) of arclength between successive visits lies in \(K_H\). This includes the gap across a period, since a hyperbolic stabilizer of the axis cannot fix a rational cusp. An orbit avoiding the cusp stays entirely in \(K_H\).
 
 Take \(H=4\). The closure of \(U\) is contained in the interior of \(K_4\). Heights in the specified lift lie between \(2\) and \(3\), and those in other nontranslation lifts are below \(1/2\). Consequently
-\[
+\begin{equation}\label{eq:s15-10}
  \nu_d=\frac{\mu_d|_{K_4}}{\mu_d(K_4)}
-\]
+\end{equation}
 is a probability measure on a compact space, and \(\nu_d(U)>0\) is equivalent to \(\mu_d(U)>0\). Uniformly positive mass stays away from the truncation boundary. Each visit to \(\mathcal C_2\) spends at most \(2\operatorname{arcosh}2\) at heights between two and four. For apex height \(R\le4\) this follows from the arc formula, and for \(R>4\) the difference \(\operatorname{arcosh}(R/2)-\operatorname{arcosh}(R/4)\) decreases with \(R\). At least \(2\log 2\) is spent in \(K_2\) between visits. Summing over each period gives
-\[
+\begin{equation}\label{eq:s15-11}
  \nu_d(K_2)\ \ge\ \frac{\log 2}{\log 2+\operatorname{arcosh}2}>0 .
-\]
-Thus any weak limit of the locally normalized measures gives positive mass to \(K_2\) by the closed-set inequality for weak convergence. This yields no mass bound on \(U\), and truncation need not preserve global flow invariance. Even for the compactly supported \(\nu_d\), the arithmetic of the full packet is needed to exclude a subsequence missing \(U\) altogether.
+\end{equation}
+Thus any weak limit of the locally normalized measures gives positive mass to \(K_2\) by the closed-set inequality for weak convergence. To deduce a hit in \(U\subset K_4\) one would also need to locate mass inside \(U\).
 
-\textbf{Scope of verification.} Lean checks the identity, exact bounds, divisor certificates and Pell recurrence of Section 14. In Section 15, fundamental\_\allowbreak{}form\_\allowbreak{}primitive, integral\_\allowbreak{}basis\_\allowbreak{}discriminant, axis\_\allowbreak{}signs\_\allowbreak{}to\_\allowbreak{}patch and statement\_\allowbreak{}of\_\allowbreak{}packet\_\allowbreak{}crossing verify primitivity, the integral change of basis, the four-point certificate and the conditional implication to Statement. The geodesic correspondence, arclength formula and escape estimates are proved above on paper. The cusp estimate alone leaves the pointwise intersection with this narrow open set unresolved.
+\textbf{Formalization.} Lean checks the identity, exact bounds, divisor certificates and Pell recurrence of Section 14. In Section 15, fundamental\_\allowbreak{}form\_\allowbreak{}primitive, integral\_\allowbreak{}basis\_\allowbreak{}discriminant, axis\_\allowbreak{}signs\_\allowbreak{}to\_\allowbreak{}patch and statement\_\allowbreak{}of\_\allowbreak{}packet\_\allowbreak{}crossing verify primitivity, the integral change of basis, the four-point certificate and the conditional implication to Statement. The geodesic correspondence, arclength formula and escape estimates are proved above on paper.
 
 \section{From two continued-fraction digits to a bounded representation}
 
@@ -620,27 +620,27 @@ Each basis has determinant one. Write \(A',B',C'\) for the transformed coefficie
 \subsection{Reduced forms and two digits}
 
 Let \(d>0\) be nonsquare. Write a reduced form as
-\[
+\begin{equation}\label{eq:s16-1}
  F(X,Y)=AX^2-2PXY-QY^2,\qquad A,Q>0,\quad P^2+AQ=d,\quad |A-Q|<2P .
-\]
+\end{equation}
 These conditions are equivalent to \(\alpha=(P-\sqrt d)/A\in(-1,0)\) and \(\beta=(P+\sqrt d)/A>1\), as one sees from \(F(-1,1)>0>F(1,1)\). Put \(h=\lfloor\beta\rfloor\). The next complete quotient is \(1/(\beta-h)\). Applying the same transformation to the other root keeps it in \((-1,0)\). The new form is \(-F(hX+Y,X)\) and the new triple is
-\[
+\begin{equation}\label{eq:s16-2}
  (A',P',Q')=(Q+2hP-h^2A,\ hA-P,\ A).
-\]
+\end{equation}
 The change of basis has determinant \(-1\). Negation preserves the discriminant, and both operations preserve primitivity. To recover the preceding roots uniquely, put \(g=\lfloor-1/\alpha\rfloor\) and take \(g+1/\alpha\) and \(g+1/\beta\). Since \(-1/\alpha>1\) is irrational, this gives the unique reduced predecessor. There are finitely many states because \(0<P<\sqrt d\) and \(A\mid d-P^2\). Thus the transformation permutes a finite set.
 
 This enumeration covers all form classes. Start with any form of the given discriminant, take continued-fraction steps on one real root and apply the same transformations to the other. If the \(n\)th convergent is \(p_n/q_n\), the transformed value of the other root \(\gamma\) is
-\[
+\begin{equation}\label{eq:s16-3}
  -\frac{p_{n-1}-\gamma q_{n-1}}{p_n-\gamma q_n}.
-\]
-The numerator and denominator inside the ratio eventually have the same sign because the convergents tend to the chosen root, which differs from \(\gamma\). Indeed, consecutive convergents bracket the root, have determinant of absolute value one and have denominators tending to infinity by \(q_{n+1}=a_{n+1}q_n+q_{n-1}\). Once the other root is negative, one more step places it in \((-1,0)\). Negate the form if necessary to make its leading coefficient positive. All basis changes belong to \(\mathrm{GL}_2(\mathbb Z)\). Enumeration of all reduced coefficients retains both orientations and every possible integral certificate. We use no identification of the number of cycles with a narrow class number.
+\end{equation}
+The numerator and denominator inside the ratio eventually have the same sign because the convergents tend to the chosen root, which differs from \(\gamma\). Indeed, consecutive convergents bracket the root, have determinant of absolute value one and have denominators tending to infinity by \(q_{n+1}=a_{n+1}q_n+q_{n-1}\). Once the other root is negative, one more step places it in \((-1,0)\). Negate the form if necessary to make its leading coefficient positive. All basis changes belong to \(\mathrm{GL}_2(\mathbb Z)\). Enumeration of all reduced coefficients retains both orientations and every possible integral certificate.
 
 If \(\beta=[a_0;a_1,a_2,\ldots]\) with \(a_1=a_2=1\), write \(w=[a_3;a_4,\ldots]>1\). Then \(\beta-a_0=(w+1)/(2w+1)\in(1/2,2/3)\). Translating both roots using \(F(X+(a_0-1)Y,Y)\) puts the right root in the interval of Theorem 18 and leaves the left root negative. Thus adjacent ones anywhere in a cycle suffice, including across the end of the cycle.
 
-Alternatively, sample at the first of the two ones. The reduced right root then satisfies \(3/2<\beta<2\), and conversely this inequality forces its first two digits to be ones. The two equivalent integer tests are
-\[
+Alternatively, sample at the first of the two ones. The reduced right root then satisfies \(3/2<\beta<2\), and conversely this inequality forces its first two digits to be ones. Equivalently, the following two integer inequalities hold simultaneously:
+\begin{equation}\label{eq:s16-4}
  4A-4P-Q>0,\qquad 4Q+12P-9A>0 .
-\]
+\end{equation}
 The first says that the present form is positive at \((2,1)\). The second says that the next form is positive at the same point. Together they define the decidable existence condition \(\mathrm{TwoOnes}(d)\).
 
 \subsection{Arithmetic consequences of missing the window}
@@ -649,13 +649,13 @@ The first says that the present form is positive at \((2,1)\). The second says t
 
 \textbf{Proof.} If \(A,Q\) are odd, take \((x,y,z)=(P,(A+Q)/2,(A-Q)/2)\). The reduction inequality gives \(z^2<P^2\), and \(AQ>0\) gives \(z^2<y^2\). Conversely, Theorem 2 gives \(u,v,P\) with \(u+v\le2\lfloor\sqrt d\rfloor\). Since \(d\) is nonsquare, \(uv>0\). If the two factors were both even, we would have \(d\equiv P^2\pmod4\), which is impossible. Take \(A=u,Q=v\). From \((u+v)^2<4d\) subtract \(4uv\) to obtain \((u-v)^2<4P^2\), the required reduction inequality.
 
-More generally, if there is no bounded representation, \(A,Q\) have opposite parity at every reduced state. The coordinates above also exclude the even-even case. Since \(Q'=A\), the leading coefficients alternate in parity around each cycle. Moreover, \(A'\equiv Q-hA\pmod2\) implies that an odd digit \(h\) occurs only where \(A\) is even. An odd period length or two odd digits in positions of opposite parity therefore suffices for a representation. These restrictions concern absence of a representation. A cycle missing only the word \(11\) can violate them.
+More generally, if there is no bounded representation, \(A,Q\) have opposite parity at every reduced state. If \(A,Q\) were both even, then \(d=P^2+AQ\equiv P^2\pmod4\). Since \(Q'=A\), the leading coefficients alternate in parity around each cycle. Moreover, \(A'\equiv Q-hA\pmod2\) implies that an odd digit \(h\) occurs only where \(A\) is even. An odd period length or two odd digits in positions of opposite parity therefore suffices for a representation. These restrictions concern absence of a representation. A cycle missing only the word \(11\) can violate them.
 
 If every cycle misses the word, a different exact restriction holds. For every integer \(1\le P<\sqrt d\), the integer \(d-P^2\) has no positive divisor \(A\) in
-\[
+\begin{equation}\label{eq:divisor-window}
  \max\!\left(\sqrt d-P,\frac{\sqrt d+P}{2}\right)
- < A < \frac{2(\sqrt d+P)}3 .                              \tag{1}
-\]
+ < A < \frac{2(\sqrt d+P)}3 .
+\end{equation}
 Conversely a hit in this divisor interval for some \(P\) gives \(Q=(d-P^2)/A\) and yields the word \(11\). Solve \(-1<\alpha<0\) and \(3/2<\beta<2\) for \(A\) to obtain this interval. Nonemptiness requires \(5P>\sqrt d\). Lean uses equivalent comparisons of integer squares to eliminate square roots.
 
 \subsection{Pointwise hits from three fixed split primes}
@@ -663,48 +663,48 @@ Conversely a hit in this divisor interval for some \(P\) gives \(Q=(d-P^2)/A\) a
 \textbf{Theorem 20.} Fix three distinct odd primes \(p,r,q\). There exists a threshold \(D\) depending only on them such that every nonsquare positive integer \(d>D\) that is a nonzero quadratic residue at all three primes satisfies \(\mathrm{TwoOnes}(d)\). The integer \(d\) may have square factors.
 
 We first prove a scaled integer lemma. Let \(A=qt\) with \(t>0,\ q\nmid t\). Suppose there is a square root modulo \(t\) and two distinct roots modulo \(q\), denoted by \(\pm c\). If
-\[
-                  A<\sqrt d<A+t/2,                          \tag{2}
-\]
-then \(\mathrm{TwoOnes}(d)\) holds. Combine the same root modulo \(t\) with each of \(\pm c\) to obtain distinct roots modulo \(A\). Take representatives in \([-A/2,A/2]\). Since they agree modulo \(t\) they cannot both lie in \((-t/2,t/2)\), where their difference would have to vanish. The greater absolute value \(u\) satisfies \(t/2\le u\le A/2\). Set \(P=A-u\). We still have \(A\mid d-P^2\). From \(A/2\le P\le A-t/2\) and (2) we obtain
-\[
+\begin{equation}\label{eq:split-scale}
+                  A<\sqrt d<A+t/2,
+\end{equation}
+then \(\mathrm{TwoOnes}(d)\) holds. Combine the same root modulo \(t\) with each of \(\pm c\) to obtain distinct roots modulo \(A\). Take representatives in \([-A/2,A/2]\). Since they agree modulo \(t\) they cannot both lie in \((-t/2,t/2)\), where their difference would have to vanish. The greater absolute value \(u\) satisfies \(t/2\le u\le A/2\). Set \(P=A-u\). Then \(P^2\equiv u^2\equiv d\pmod A\). From \(A/2\le P\le A-t/2\) and \eqref{eq:split-scale} we obtain
+\begin{equation}\label{eq:s16-7}
  \sqrt d<A+P,\qquad 3A/2<\sqrt d+P<2A,\qquad 0<P<\sqrt d .
-\]
-which proves (1).
+\end{equation}
+which proves \eqref{eq:divisor-window}.
 
 Now put \(t=p^i r^j\). Every such modulus admits a root. For an odd prime \(p\), lift a unit root \(b\) modulo \(p^n\) in the form \(b+k p^n\) to modulus \(p^{n+1}\). For \(n\ge1\) one need only solve \(2bk\equiv(d-b^2)/p^n\pmod p\), and \(2b\) is invertible. Apply the same argument at \(r\) and combine by the Chinese remainder theorem.
 
-Such a \(t\) can be chosen to satisfy (2) at every sufficiently large scale. Put \(\lambda=1+1/(2q)\). There exist integers supported only at \(p,r\), say \(V<U\), with \(1<U/V<\lambda\). To see this, place the numbers \(p^i/r^{\lfloor i\log_r p\rfloor}\) in a finite partition of \([1,r)\) into intervals shorter than \(1/(2q)\). The values for distinct \(i\) are distinct by unique factorization. The ratio of two values in the same interval, taken in decreasing order, lies between one and \(\lambda\). Clearing denominators gives \(U,V\). Choose \(J\) with \((U/V)^J\ge p\). For each integer \(s\ge0\) form the row
-\[
+Such a \(t\) can be chosen to satisfy \eqref{eq:split-scale} at every sufficiently large scale. Put \(\lambda=1+1/(2q)\). There exist integers supported only at \(p,r\), say \(V<U\), with \(1<U/V<\lambda\). To see this, place the numbers \(p^i/r^{\lfloor i\log_r p\rfloor}\) in a finite partition of \([1,r)\) into intervals shorter than \(1/(2q)\). The values for distinct \(i\) are distinct by unique factorization. The ratio of two values in the same interval, taken in decreasing order, lies between one and \(\lambda\). Clearing denominators gives \(U,V\). Choose \(J\) with \((U/V)^J\ge p\). For each integer \(s\ge0\) form the row
+\begin{equation}\label{eq:s16-8}
              p^s V^{J-j}U^j,\qquad 0\le j\le J .
-\]
-Adjacent terms have ratio \(U/V\) and the last term reaches at least the start of the next row. For any \(X\ge V^J\) take a row whose first term is \(\le X\) and whose successor starts \(>X\). It contains a term with \(t\le X<(U/V)t\). Put \(X=\sqrt d/q\). Irrationality gives \(t<X\), proving (2) and the theorem.
+\end{equation}
+Adjacent terms have ratio \(U/V\) and the last term reaches at least the start of the next row. For any \(X\ge V^J\) take a row whose first term is \(\le X\) and whose successor starts \(>X\). It contains a term with \(t\le X<(U/V)t\). Put \(X=\sqrt d/q\). Irrationality gives \(t<X\), proving \eqref{eq:split-scale} and the theorem.
 
-\textbf{Corollary.} Among positive integers, the nonsquares lacking a \(11\) certificate have natural density zero. Fix \(m\) distinct odd primes and take the maximum of the thresholds of Theorem 20 over all triples. An integer above this threshold that misses \(11\) is a nonzero square at at most two chosen primes. Modulo the product of the \(m\) primes the local conditions are independent, and the success proportion at each prime is \((p-1)/(2p)\ge1/3\). The proportion with successes confined to at most two places is bounded by \(\sum_{j=0}^2\binom mj(2/3)^{m-j}\), which tends to zero as \(m\to\infty\). In fact, on any unbounded sequence tending to infinity and lacking the word, the same conclusion eventually holds for each fixed finite prime set. The threshold depends on the primes, and the Chinese remainder theorem allows simultaneous nonresidues at any fixed finite set.
+\textbf{Corollary.} Among positive integers, the nonsquares lacking a \(11\) certificate have natural density zero. Fix \(m\ge3\) distinct odd primes and take the maximum of the thresholds of Theorem 20 over all triples. An integer above this threshold that misses \(11\) is a nonzero square at at most two chosen primes. Modulo the product of the \(m\) primes the local conditions are independent, and the success proportion at each prime is \((p-1)/(2p)\ge1/3\). The proportion with successes confined to at most two places is bounded by \(\sum_{j=0}^2\binom mj(2/3)^{m-j}\), which tends to zero as \(m\to\infty\).
 
-\textbf{Uniformity of the threshold.} For a given integer \(B\ge3\) there is an explicit common bound when all three primes are \(\le B\). Partition \([1,r)\) into half-open intervals of width \(1/(2q)\). Taking \(0\le i\le2qr\) forces a collision. On clearing denominators we have \(U,V\le p^{4qr}\le W=B^{4B^2}\). Since \(U\ge V+1\), the choice \(J=pV\) gives \((U/V)^J\ge1+J/V>p\) by the binomial theorem. Thus for \(d>(B W^{BW})^2\) the word occurs whenever three suitable primes exist below or at \(B\). This is a pointwise criterion with variable \(B\).
+\textbf{Uniformity of the threshold.} For a given integer \(B\ge3\) there is an explicit common bound when all three primes are \(\le B\). Partition \([1,r)\) into half-open intervals of width \(1/(2q)\). Taking \(0\le i\le2qr\) forces a collision. On clearing denominators we have \(U,V\le p^{4qr}\le W=B^{4B^2}\). Since \(U\ge V+1\), the choice \(J=pV\) gives \((U/V)^J\ge1+J/V>p\) by the binomial theorem. Thus for \(d>(B W^{BW})^2\) the word occurs whenever three suitable primes exist below or at \(B\).
 
 Another interval works independently of small split primes. Write \(k=\lfloor\sqrt d\rfloor\ge1\) and \(t=d-k^2>0\). The reduced state \((A,P,Q)=(t,k,1)\) exhibits the word precisely when \(4k+1<4t\) and \(9t<12k+4\), equivalently
-\[
+\begin{equation}\label{eq:s16-9}
                    1/2<\sqrt d-k<2/3 .
-\]
+\end{equation}
 Any reduced state with \(Q=1\) must satisfy \(P^2<d<(P+1)^2\), so \(P=k\) is unique here.
 
 To examine the limitations of the small-prime condition, fix \(B\ge100\), put \(M=4\prod_{3\le p\le B}p\) with the product over primes, and set \(K=M^2\). Choose a class modulo \(M\) congruent to three modulo four and to a nonresidue at each indicated odd prime. In \([K,2K)\) take all odd integers \(k\). Consider the two families of open intervals separately.
-\[
+\begin{equation}\label{eq:s16-10}
  ((k+1/2)^2,(k+2/3)^2),\qquad
  ((k+1/8)^2,(k+3/8)^2).
-\]
+\end{equation}
 Each interval has length at least \(K/3\). Within either family the intervals are pairwise disjoint, so each family contains at least \(K^2/(6M)-K/2\) integers of the specified class. All are less than \((2K+1)^2\le5K^2\). Every nonsquarefree candidate has some \(p>B\) with \(p^2\mid d\). Counting modulo \(Mp^2\) bounds the number to discard by
-\[
+\begin{equation}\label{eq:s16-11}
  (5K^2/M)\sum_{n>B}n^{-2}+(2K+1)
  \le 5K^2/(MB)+2K+1 .
-\]
-This is smaller than the preceding lower bound. Both ranges therefore contain difficult squarefree parameters that are nonresidues at every odd prime up to \(B\). The first range has a hit with \(Q=1\). The second lacks even this \(Q=1\) certificate, leaving its other states to examine. These families show both how the conditions complement each other and where they can fail together.
+\end{equation}
+This is smaller than the preceding lower bound. Both ranges therefore contain difficult squarefree parameters that are nonresidues at every odd prime up to \(B\). The first range has a hit with \(Q=1\). In the second range the unique candidate with \(Q=1\) misses the word.
 
-\subsection{Exact enumeration and the pointwise target}
+\subsection{Enumeration of reduced cycles}
 
-For \(2\le d\le10000\) and each squarefree \(d\equiv2,3\pmod4\), take successively \(1\le P\le\lfloor\sqrt d\rfloor\), enumerate the positive divisors of \(d-P^2\) as \(A\) and retain \(|A-Q|<2P\). Section 15 implies primitivity. At each state compute \(h=(\lfloor\sqrt d\rfloor+P)\mathbin{\mathrm{div}} A\) and the next state. Verify that the map is a permutation and traverse every cycle, checking adjacent digits across its boundary as well. Count each \(d\) once per row. The second row restricts to remainders left over in Section 1. For each \(d\) missing the word, independently enumerate \(0\le x\le y\le\lfloor\sqrt d\rfloor\) and test whether \(x^2+y^2-d\) is a nonnegative square. The answers agree individually with the parity criterion.
+For \(2\le d\le10000\) and each squarefree \(d\equiv2,3\pmod4\), take successively \(1\le P\le\lfloor\sqrt d\rfloor\), enumerate the positive divisors of \(d-P^2\) as \(A\) and retain \(|A-Q|<2P\). Section 15 implies primitivity. At each state compute \(h=(\lfloor\sqrt d\rfloor+P)\mathbin{\mathrm{div}} A\) and the next state. Verify that the map is a permutation and traverse every cycle, checking adjacent digits across its boundary as well. Each row assigns \(d\) to the first applicable column from the left. The second row restricts the count to the residue class missed by Theorem 1. For each \(d\) missing the word, independently enumerate \(0\le x\le y\le\lfloor\sqrt d\rfloor\) and test whether \(x^2+y^2-d\) is a nonnegative square. The answers agree individually with the parity criterion.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
@@ -717,15 +717,13 @@ All 4,057 parameters & 3855 & 102 & 27 & 73 \\
 \end{tabularx}
 \end{center}
 
-For \(d=70\) all cycles, up to rotation, are \((1,2,1,2,16,2)\) and \((2,5,8,5)\). Both miss the word, although \(70=5^2+7^2-2^2\). The integer \(6683=44^2+74^2-27^2\) also misses the word. Each of these exclusions has a separate finite Lean proof. The example \(9443=48^2+90^2-31^2\) misses the word but is detected by odd digits of opposite position parity. The finite range includes unrepresented values such as \(6563\). Its extrema do not establish a threshold for the universal statement.
+For \(d=70\) all cycles, up to rotation, are \((1,2,1,2,16,2)\) and \((2,5,8,5)\). Both miss the word, although \(70=5^2+7^2-2^2\). The integer \(6683=44^2+74^2-27^2\) also misses the word. Each of these exclusions has a separate finite Lean proof. The example \(9443=48^2+90^2-31^2\) misses the word but is detected by odd digits of opposite position parity. The finite range includes unrepresented values such as \(6563\).
 
-There are now two pointwise targets. An equivalent one is an odd-odd reduced state for every sufficiently large remaining squarefree \(d\). A stronger sufficient target is a hit in (1) for every such \(d\), or an occurrence of the two prescribed digits in some form class. One occurrence suffices regardless of frequency. Theorem 20 supplies pointwise hits under its fixed-three-prime hypothesis. To finish, one must rule out an unbounded sequence with the wrong parities at every state and eventually at most two nonzero quadratic residues in each fixed finite prime set. Section 17 does this by counting all reduced states.
-
-\textbf{Formal verification.} The source proves the wide root interval, the integral recurrence for complete quotients, the translation from the word into the wide interval, the parity equivalence, the odd-digit criterion and the divisor condition. three\_\allowbreak{}split\_\allowbreak{}primes\_\allowbreak{}word proves Theorem 20, including the finite pigeonhole approximation, successive root lifts and order of quantifiers for the threshold. fractional\_\allowbreak{}interval\_\allowbreak{}word checks the \(Q=1\) certificate. statement\_\allowbreak{}iff\_\allowbreak{}odd\_\allowbreak{}reduced gives the equivalence for the remaining squarefree kernels, and statement\_\allowbreak{}of\_\allowbreak{}word\_\allowbreak{}hit assumes one word hit per discriminant. The density corollary, simplified explicit common bound and interval count without small split primes are paper deductions. The offline enumeration script is cf\_\allowbreak{}scan.py. The file Erdos1148.lean for this section imports only Std. The individual axiom reports are in lean-check.txt.
+In Lean, \texttt{three\_\allowbreak{}split\_\allowbreak{}primes\_\allowbreak{}word} proves Theorem 20 with a threshold depending on the three primes. The density corollary, the common bound in terms of \(B\), and the interval count are deductions on paper. The script \texttt{cf\_\allowbreak{}scan.py} reproduces the table.
 
 \section{Pointwise hits from upper and lower bounds for reduced states}
 
-This section proves the original assertion. Assume throughout that \(d\equiv2,3\pmod4\) is squarefree and \(d>1\). Let \(R(d)\) count all reduced triples of Section 16, each distinct triple once. The argument uses two scales. Normalize the integral coefficients by \(\sqrt d\), then cover the endpoint parameters with squares of side \(d^{-1/4}\). The estimates apply to each individual \(d\). The last subsection explains the scope of machine verification.
+Assume \(d\equiv2,3\pmod4\) is squarefree and \(d>1\). Let \(R(d)\) count all reduced triples of Section 16, each distinct triple once. Normalize the integral coefficients by \(\sqrt d\), then cover the endpoint parameters with squares of side \(d^{-1/4}\).
 
 \subsection{Covering numbers for a forbidden word}
 
@@ -738,35 +736,35 @@ One may take \(s=255/256\) explicitly. A parent interval with denominators \(q,q
 Along each allowed infinite string take the last prefix with \(l_w\ge e\), permitting the empty prefix. Denominators grow at least at the Fibonacci rate, so the stopping position exists. If the next digit \(b\) satisfies \(l_{wb}<e\), the bound \(l_{wb}\ge l_w/(4b(b+1))\) gives \(b\gg\sqrt{l_w/e}\). All such child intervals lie in \(f_w([0,C\sqrt{e/l_w}])\), intersecting the parameter interval with \([0,1]\) if necessary. They can be covered by \(O(1+\sqrt{l_w/e})\) intervals of length \(e\). Summing over prefixes proves the assertion and includes arbitrarily large partial quotients.
 
 For the two roots \(\alpha,\beta\) of a reduced state put \(x=1/\beta,\ y=-\alpha\). A complete-quotient step deletes the first digit of \(x\), namely \(h\), and replaces \(y\) by \(1/(h+y)\). By invertible periodicity in Section 16 the digits of \(x,y\) read the same period forwards and backwards. Thus if the entire packet misses the word, every \((x,y)\) belongs to \(K^2\). Solving for the sum and product of the roots gives
-\[
+\begin{equation}\label{eq:s17-1}
  \frac{(A,P,Q)}{\sqrt d}
  =\frac{(2x,1-xy,2y)}{1+xy}.
-\]
+\end{equation}
 This map is Lipschitz on the closed unit square. Take \(e=d^{-1/4}\), cover by Cartesian products of the intervals above and assign each state in overlapping boxes to one of them. If the packet misses the word, the number of boxes satisfies \(B\ll d^{s/2}\), and corresponding coefficients of states in one box differ by \(O(d^{1/4})\).
 
 \subsection{Arithmetic multiplicity of ordered pairs in one box}
 
 Write a state as \(M=\left(\begin{smallmatrix}P&Q\\A&-P\end{smallmatrix}\right)\). It satisfies \(M^2=dI\) and has no rational eigenline. For another state \(N\) put \(m=\operatorname{tr}(MN)\). For two states in one box,
-\[
+\begin{equation}\label{eq:s17-2}
  2d-m=(P_M-P_N)^2+(A_M-A_N)(Q_M-Q_N)=O(\sqrt d).
-\]
+\end{equation}
 Write \(C=MN-NM\). Multiplication gives \(MN+NM=mI\) and \(C^2=(m^2-4d^2)I\). If \(m=2d\), then \(M-N\) squares to zero and anticommutes with \(M\). If nonzero, its one-dimensional rational kernel would be an invariant line of \(M\). Thus the states coincide. For sufficiently large \(d\) a close pair also cannot satisfy \(m=-2d\).
 
 Fix \(m\ne\pm2d\). All rational matrix pairs with the given squares and trace product lie in one simultaneous rational conjugacy class, if any exist. Indeed, \(I,M,N,MN\) are linearly independent. In a real diagonal basis for \(M\) the diagonal entries of \(N\) are \(a,-a\) with \(2\sqrt d\,a=m\), and the product of the off-diagonal entries is \(d-a^2\ne0\). Thus the off-diagonal parts of \(N,MN\) are independent, while \(I,M\) span the diagonal matrices. The four matrices give a basis of the rational matrix algebra whose multiplication is determined by \(M^2=N^2=dI,\ NM=mI-MN\). The correspondence between two such bases induces an algebra automorphism \(\phi\). Choose a nonzero rational column \(v\) with \(\phi(E_{11})v=v\) and use the basis \(v,\phi(E_{21})v\). The matrix-unit relations give \(\phi(E_{ij})\) the matrix \(E_{ij}\) in this basis. This proves rational conjugacy.
 
 There is also an integral verification. For \(M\) take the basis \(e_1,Me_1\), of determinant \(A\ne0\). The matrix of \(M\) becomes \(J=\left(\begin{smallmatrix}0&d\\1&0\end{smallmatrix}\right)\). To compare two pairs, clear a common denominator from both second matrices and write them as \((u,v;w,-u)\) and \((U,V;W,-U)\). Then
-\[
+\begin{equation}\label{eq:s17-3}
  u^2+vw=U^2+VW,\qquad v+dw=V+dW .
-\]
+\end{equation}
 A matrix commuting with \(J\) has the form \((x,dz;z,x)\). The intertwining equations also require \((u-U)x+(v-dW)z=0\) and \((w-W)x-(u+U)z=0\). The two displayed identities make the determinant of these rows zero, so there is a nonzero integral solution. Moreover \(x^2-dz^2\ne0\), since otherwise the nonsquare integer \(d\) would be a rational square. Returning to integral coordinates and clearing denominators gives a nonsingular integral matrix simultaneously intertwining the two pairs. This is the implementation of rational conjugacy in the source.
 
 Fix an integral pair. Other integral representatives have the form \((g^{-1}Mg,g^{-1}Ng)\). Scale \(g\) by a rational scalar to make its entries coprime integers. The lattice \(\Lambda=g\mathbb Z^2\subset\mathbb Z^2\) is stable under both matrices, and different bases of a given lattice change the pair only by simultaneous integral conjugation. Integral row and column reduction gives first invariant factor one, the greatest common divisor of the entries. The invariant factors are thus \((1,t)\) with \(t=|\det g|\). The lattice is the inverse image of a free direct-summand line modulo \(t\). Both \(M,N\) preserve the line and act on it by scalars. Hence \(C\) kills it. In a basis extending its generator, the first column of \(C\) vanishes modulo \(t\), giving \(t\mid\det C=4d^2-m^2\).
 
 For each prime \(p\) the reduction \(M\bmod p\) is nonscalar. For odd \(p\), a scalar would imply \(p\mid A,Q,P\), contrary to squarefreeness. At two, if \(A,Q\) were even we would have \(d\equiv P^2\pmod4\). Thus modulo \(p\) we can take \(v,Mv\) as a basis, since a matrix fixing each line is scalar, as seen from the coordinate axes and their sum. The basis lifts invertibly modulo \(p^j\). In this basis \(M\) becomes \(\left(\begin{smallmatrix}0&d\\1&0\end{smallmatrix}\right)\). If it acts by \(z\) on a free line with generator \((u,v')\), then \(u=zv'\). Thus \(v'\) is a unit and \(z^2\equiv d\pmod{p^j}\). Each root determines at most one line. For odd \(p\nmid d\) each unit root lifts uniquely at each level, so there are at most two roots. For odd \(p\mid d\) there are none beyond the first level. There is one root modulo two and none modulo four. The Chinese remainder theorem and the divisibility restriction on \(t\) bound the number of integral conjugacy classes by
-\[
+\begin{equation}\label{eq:s17-4}
  \sum_{t\mid |4d^2-m^2|}2^{\omega(t)}
  \le \tau(|4d^2-m^2|)^2\ll_\epsilon d^\epsilon
-\]
+\end{equation}
 where \(|m|=O(d)\). The elementary divisor bound follows since \(j+1\le p^{\eta j}\) for all sufficiently large \(p\), and each smaller prime contributes a finite constant factor.
 
 We must also count the reduced pairs in one integral conjugacy class. Fix a reduced pair in that class. An integral conjugating matrix \(g\) between two reduced pairs satisfies two linear matrix equations. Their rational solution space has dimension one because a matrix commuting with \(M,N\) commutes with the full matrix algebra. The coefficients are \(O(\sqrt d)\) by \(P^2<d,(A+Q)^2<4d\). Third-order minors of three independent rows give a nonzero integral solution, so the primitive solution \(g\) has entries of absolute value \(O(d^{3/2})\).
@@ -774,209 +772,209 @@ We must also count the reduced pairs in one integral conjugacy class. Fix a redu
 Use \(i\) as base point in the upper half-plane. The axis of \(M\) joins the slopes of its eigenlines. The distance from \(i\) to every reduced axis is at most \(\operatorname{arsinh}(1)\). Indeed, send the endpoints \(\alpha,\beta\) to \(0,\infty\) by a real fractional linear map. The hyperbolic sine of the distance to the vertical axis is the absolute horizontal coordinate divided by height, giving \(|A-Q|/(2\sqrt d)<1\). For negative determinant include complex conjugation to preserve the upper half-plane isometrically. If the target matrix is \(g^{-1}Mg\), then \(gi\) lies within fixed distance of the initial axis. By \(2\cosh\operatorname{dist}(i,gi)=\sum g_{ij}^2\) it suffices to count orbit points whose distance from \(i\) is \(O(\log d)\). Distinct points in the modular orbit of \(i\) are uniformly separated and its stabilizer has bounded order, both by integrality in the same distance formula. Project the points to the axis. The projections lie in an interval of length \(O(1+\log d)\) by the triangle inequality. Cover it by unit segments. Disks of fixed radius contain boundedly many separated points, so a single integral conjugacy class contributes \(O(1+\log d)\) reduced pairs.
 
 Hence the total number of off-diagonal ordered pairs in the same box is \(O_\epsilon(d^{1/2+\epsilon})\), since there are \(O(\sqrt d)\) possible traces. If \(n_j\) are the box occupancies, Cauchy's inequality gives
-\[
+\begin{equation}\label{eq:s17-5}
  R(d)^2\le B\sum_j n_j^2\ll_\epsilon d^{s/2}(R(d)+d^{1/2+\epsilon}).
-\]
+\end{equation}
 Considering the two terms on the right separately, there is an absolute \(\delta>0\) such that a packet missing the word satisfies \(R(d)\ll d^{1/2-\delta}\). For example, take \(\epsilon=(1-s)/4,\ \delta=(1-s)/8\).
 
 \subsection{A lower count from roots at arbitrarily large moduli}
 
 Write \(\rho(a)=\#\{b\bmod a:b^2\equiv d\pmod a\}\) and \(S(X)=\sum_{a\le X}\rho(a)\). For each fixed \(d\) we prove
-\[
- \limsup_{X\to\infty}S(X)/X\ \ll\ R(d)\,\log(2d)/\sqrt d,                 \tag{3}
-\]
-with an absolute implied constant. We can let \(X\to\infty\) first and so need no short-sum estimate restricted to moduli below \(\sqrt d\).
+\begin{equation}\label{eq:root-limsup}
+ \limsup_{X\to\infty}S(X)/X\ \ll\ R(d)\,\log(2d)/\sqrt d,
+\end{equation}
+with an absolute implied constant. The limit is taken at fixed \(d\).
 
 Associate to each \((a,b\bmod a)\) the form \(aX_1^2-2bX_1Y_1+((b^2-d)/a)Y_1^2\) together with its marked first column \((1,0)\). By the basis changes in Section 16.1, allowing an overall sign, we reach a reduced form \(F\) with a marked vector \((u,v)\) satisfying \(|F(u,v)|=a\). Further complete-quotient steps change the vector by the inverse basis transformation. Put
-\[
+\begin{equation}\label{eq:s17-7}
  T_F(u,v)=\log\left|\frac{u-\alpha v}{u-\beta v}\right|.
-\]
+\end{equation}
 Both roots are irrational and the marked vector is nonzero. If \((u,v)=(h u'+v',u')\), then
-\[
+\begin{equation}\label{eq:s17-8}
  T_F(u,v)=T_{F'}(u',v')+\lambda_F,qquad
  \lambda_F=\log((h-\alpha)/|h-\beta|)>0 .
-\]
+\end{equation}
 Since \((\beta-h)^{-1}=\beta'\le2\sqrt d\) we also have \(\lambda_F\le\log(6d)\). Accumulating these positive step lengths around the cycle in both directions gives unbounded sums of either sign. We can therefore choose a state with \(0\le T_F(u,v)\le\lambda_F\). Conversely, given \(F,u,v\) we recover \(a\), and the middle coefficient gives at most a constant number of values of \(b\bmod a\). For a fixed determinant sign, complements of the primitive column \((u,v)\) differ by integral multiples of it. Thus the half-middle coefficient changes by a multiple of \(F(u,v)\). Only the determinant and overall signs remain.
 
-For one reduced state count the lattice points satisfying \(0<|F(u,v)|\le X\) and \(0\le T_F(u,v)\le\log(6d)\). Put \(U=u-\alpha v,V=u-\beta v\), so \(F=AUV\) and the absolute Jacobian of the linear change is \(2\sqrt d/A\). In each quadrant the absolute Jacobian from \((|UV|,\log|U/V|)\) to \((U,V)\) is \(1/2\). Consequently the area in the original plane is \(X\log(6d)/\sqrt d\). For fixed \(d,F\) the region is the dilation of the bounded Jordan-measurable region for \(X=1\) by \(\sqrt X\). The ratio bounds imply boundedness, and the boundary consists of radial segments and hyperbolic arcs. Scaling the grid to mesh \(1/\sqrt X\) gives Riemann sums. The count divided by \(X\) tends to the unit-scale area. There are finitely many states for each \(d\), proving (3).
+For one reduced state count the lattice points satisfying \(0<|F(u,v)|\le X\) and \(0\le T_F(u,v)\le\log(6d)\). Put \(U=u-\alpha v,V=u-\beta v\), so \(F=AUV\) and the absolute Jacobian of the linear change is \(2\sqrt d/A\). In each quadrant the absolute Jacobian from \((|UV|,\log|U/V|)\) to \((U,V)\) is \(1/2\). Consequently the area in the original plane is \(X\log(6d)/\sqrt d\). For fixed \(d,F\) the region is the dilation of the bounded Jordan-measurable region for \(X=1\) by \(\sqrt X\). The ratio bounds imply boundedness, and the boundary consists of radial segments and hyperbolic arcs. Scaling the grid to mesh \(1/\sqrt X\) gives Riemann sums. The count divided by \(X\) tends to the unit-scale area. There are finitely many states for each \(d\), proving \eqref{eq:root-limsup}.
 
-We give the details for the character and its series. Put \(q=4d\), and on integers not coprime to \(q\) set \(\chi_d=0\). Write \(d=2^e m\) with \(m\) odd and \(e=0,1\). On positive integers \(n\) coprime to the modulus define
-\[
+Put \(q=4d\), and on integers not coprime to \(q\) set \(\chi_d=0\). Write \(d=2^e m\) with \(m\) odd and \(e=0,1\). On positive integers \(n\) coprime to the modulus define
+\begin{equation}\label{eq:s17-9}
  \chi_d(n)=(-1)^{e(n^2-1)/8+((m-1)/2)((n-1)/2)}
                   \prod_{p\mid m}(n/p),
-\]
+\end{equation}
 Here \((n/p)\) takes the value one on nonzero squares and \(-1\) on the other units. The squares form a subgroup of index two, so these factors are multiplicative characters. The sign factors are also multiplicative, as one checks modulo eight. The resulting function has period \(q\). At an odd prime \(l\nmid d\) its value equals \((d/l)\). To see the reciprocity calculation, the absolute values of the least absolute residues of \(a,2a,\ldots,((l-1)/2)a\) modulo \(l\) permute \(1,\ldots,(l-1)/2\). Multiplication gives \((a/l)=(-1)^N\), where \(N\) counts negative signs. Euler's criterion follows from Fermat's little theorem because \(X^{(l-1)/2}-1\) already has all nonzero squares as roots. For \(a=2\), counting \(j>l/4\) gives \((2/l)=(-1)^{(l^2-1)/8}\). For positive odd \(a\), sum \(aj=l\lfloor aj/l\rfloor+(aj\bmod l)\) modulo two and replace residues greater than half the modulus by their least absolute values. This gives \(N\equiv\sum_{1\le j\le(l-1)/2}\lfloor aj/l\rfloor\pmod2\). Take \(a=p\) to be a different odd prime and interchange \(p,l\). The two floor sums count the lattice points on opposite sides of the diagonal in a rectangle containing \((p-1)(l-1)/4\) points. Multiplication over prime factors gives the formula.
 
 These characters are nonprincipal, and the product of two belonging to distinct \(d\) is nonprincipal. At every odd prime factor the local factor is a nonprincipal quadratic character whose sign can be changed independently by CRT. If their odd prime supports agree, squarefreeness forces the two distinct \(d\) to differ by a factor of two. Their quotient on units modulo eight is \((2/n)\), also nonprincipal. If the odd support is empty only \(d=2\) requires checking. In particular every nonprincipal character sums to zero on a period, by multiplication by a unit of value \(-1\).
 
 Comparing Euler factors in the half-plane of absolute convergence \(\Re z>1\) gives
-\[
+\begin{equation}\label{eq:s17-10}
  \sum_{a\ge1}\rho(a)a^{-z}=\frac{\zeta(z)L(z,\chi_d)}{\zeta(2z)},\qquad
  L(z,\chi)=\sum_{n\ge1}\chi(n)n^{-z}.
-\]
-Each positive power of a split prime has two roots, each positive power of an inert prime has none, and a ramified prime has one root only at the first power. These give the three local factors, with CRT for general moduli. For real \(z\downarrow1\) partial summation expresses the left side as \(z\int_1^\infty S(t)t^{-1-z}\,dt\). After multiplication by \(z-1\) the contribution of any fixed bounded initial interval tends to zero. By (3) and the residue one of \(\zeta\) at one, we obtain
-\[
- R(d)\gg \frac{\sqrt d}{\log(2d)}L(1,\chi_d).                      \tag{4}
-\]
+\end{equation}
+Each positive power of a split prime has two roots, each positive power of an inert prime has none, and a ramified prime has one root only at the first power. These give the three local factors, with CRT for general moduli. For real \(z\downarrow1\) partial summation expresses the left side as \(z\int_1^\infty S(t)t^{-1-z}\,dt\). After multiplication by \(z-1\) the contribution of any fixed bounded initial interval tends to zero. By \eqref{eq:root-limsup} and the residue one of \(\zeta\) at one, we obtain
+\begin{equation}\label{eq:state-lower}
+ R(d)\gg \frac{\sqrt d}{\log(2d)}L(1,\chi_d).
+\end{equation}
 
 \subsection{A pointwise lower bound for character values at one}
 
-To compare (4) with the power saving in Section 17.2, we prove that for every \(\eta>0\) there is a constant \(c_\eta>0\) such that every \(d\) in this family satisfies \(L(1,\chi_d)\ge c_\eta(4d)^{-\eta}\).
+To compare \eqref{eq:state-lower} with the power saving in Section 17.2, we prove that for every \(\eta>0\) there is a constant \(c_\eta>0\) such that every \(d\) in this family satisfies \(L(1,\chi_d)\ge c_\eta(4d)^{-\eta}\).
 
 For a nonprincipal character \(\chi\) of period \(q\) the absolute partial sums are bounded by \(q\). Consequently
-\[
+\begin{equation}\label{eq:s17-12}
  L(z,\chi)=z\int_1^\infty\Big(\sum_{n\le t}\chi(n)\Big)t^{-z-1}\,dt
-\]
+\end{equation}
 is holomorphic on \(\Re z>0\) and bounded on \(\Re z\ge1/2\) by \(O(q(1+|z|))\). Splitting the series at \(q\) likewise gives \(|L(1,\chi)|\le \log q+O(1)\). Substituting \(\lfloor t\rfloor=t-\{t\}\) for the partial sum gives \(\zeta(z)=z/(z-1)-z\int_1^\infty\{t\}t^{-z-1}\,dt\). In particular zeta is negative on \((0,1)\).
 
 Every real nonprincipal character satisfies \(L(1,\chi)>0\). Its Euler product is positive to the right of one on the real axis. If it vanished at one, then \(G(z)=\zeta(z)L(z,\chi)\) would be holomorphic throughout \(\Re z>0\). Its Dirichlet coefficients \(a_n\) are nonnegative and satisfy \(a_{j^2}\ge1\) by the Euler factors. Taylor-expand about two and evaluate at \(2-3/2\), within the disk of convergence. All terms \((3/2)^k\sum_n a_n n^{-2}(\log n)^k/k!\) are nonnegative. Interchanging summations gives \(\sum_n a_n n^{-1/2}<\infty\), contradicted by the harmonic subseries at squares.
 
 Take \(0<\theta<\min(1/4,\eta/32)\). If some character \(\chi_0\) of the family has a real zero in \((1-\theta,1)\), fix this character and one such zero \(\beta\). For each remaining \(\chi=\chi_d\) take
-\[
+\begin{equation}\label{eq:s17-13}
  F(z)=\zeta(z)L(z,\chi_0)L(z,\chi)L(z,\chi_0\chi).
-\]
+\end{equation}
 The product character is nonprincipal with period dividing \(q_0q\). Here \(F(\beta)=0\). If there is no such character, fix \(\beta=1-\theta/2\) and for all \(\chi\) take \(F(z)=\zeta(z)L(z,\chi)\). Positivity at one and the absence of real zeros give \(F(\beta)<0\). In either case the only possible pole of \(F\) on \(\Re z>0\) is simple at one. Denote its residue by \(H\). The coefficients satisfy \(a_n\ge0,a_1=1\). In the four-factor case the unramified local factors are \((1-t)^{-4}\) or \((1-t^2)^{-2}\). At a ramified prime, deleting factors with character value zero leaves \((1-t)^{-1}\), \((1-t)^{-2}\) or \((1-t^2)^{-1}\), where \(t=p^{-z}\).
 
 Take \(k=8\). For real \(X>2\) we have
-\[
+\begin{equation}\label{eq:s17-14}
  \sum_{n<X}a_n n^{-\beta}(1-n/X)^k
  = F(\beta)+H X^{1-\beta}\frac{k!}{\prod_{j=0}^k(1-\beta+j)}
        +O_{\chi_0,\beta}(q^2 X^{1/2-\beta}).
-\]
+\end{equation}
 To see this, integrate on \(\Re w=2\) the function
-\(F(\beta+w)X^w k!/\prod_{j=0}^k(w+j)\) and divide by \(2\pi i\). Termwise integration is justified by absolute convergence. For a single term \((X/n)^w\) with \(X/n>1\), closing to the left gives the binomial expansion from the residues at \(0,-1,\ldots,-k\). Closing to the right gives zero, and equality gives zero by continuity. Move the original line to \(\Re w=1/2-\beta\), crossing only \(0,1-\beta\). The integral representations above bound \(|F|\ll_{\chi_0} q^2(1+|\Im w|)^4\) on the new line and at large imaginary part throughout the intervening strip. The denominator has degree nine, so the horizontal integrals vanish and the stated error follows. The same bound in the two-factor case needs no \(\chi_0\).
+\(F(\beta+w)X^w k!/\prod_{j=0}^k(w+j)\) and divide by \(2\pi i\). Termwise integration is justified by absolute convergence. For a single term \((X/n)^w\) with \(X/n>1\), closing to the left gives the binomial expansion from the residues at \(0,-1,\ldots,-k\). For \(X/n<1\), closing to the right gives zero. At \(X=n\) the same value follows by continuity. Move the original line to \(\Re w=1/2-\beta\), crossing only \(0,1-\beta\). The integral representations above bound \(|F|\ll_{\chi_0} q^2(1+|\Im w|)^4\) on the new line and at large imaginary part throughout the intervening strip. The denominator has degree nine, so the horizontal integrals vanish and the stated error follows. The same bound in the two-factor case needs no \(\chi_0\).
 
-Take \(X=q^{16}\). The error tends to zero since \(\beta>3/4\). The left side is at least \((1-1/X)^8\), while \(F(\beta)\le0\). Hence \(H\gg_{\chi_0,\beta}q^{-16(1-\beta)}\). In the four-factor case \(H=L(1,\chi)L(1,\chi_0)L(1,\chi_0\chi)\) and the last two factors have product \(O_{\chi_0}(\log(2q))\). In the two-factor case \(H=L(1,\chi)\). This gives the required \(q^{-\eta}\) lower bound. Positivity for the fixed \(\chi_0\) and the finitely many initial characters absorbs these into the constant. The argument requires no effective value for that constant.
+Take \(X=q^{16}\). The error tends to zero since \(\beta>3/4\). The left side is at least \((1-1/X)^8\), while \(F(\beta)\le0\). Hence \(H\gg_{\chi_0,\beta}q^{-16(1-\beta)}\). In the four-factor case \(H=L(1,\chi)L(1,\chi_0)L(1,\chi_0\chi)\) and the last two factors have product \(O_{\chi_0}(\log(2q))\). In the two-factor case \(H=L(1,\chi)\). This gives the required \(q^{-\eta}\) lower bound. Positivity for the fixed \(\chi_0\) and the finitely many initial characters absorbs these into the constant.
 
-\subsection{Conclusion and scope of verification}
+\subsection{Occurrence of adjacent ones}
 
 \textbf{Theorem 21.} Every sufficiently large squarefree \(d\equiv2,3\pmod4\) admits a reduced state whose continued-fraction period contains adjacent ones. Consequently there exists an integer \(N\) such that every \(n\ge N\) admits integers \(x,y,z\) with \(n=x^2+y^2-z^2\) and all three squares at most \(n\).
 
-Indeed, substitute Section 17.4 with \(\eta=\delta/2\) into (4). The ratio of the lower bound to the upper bound for missing the word in Section 17.2 is at least a constant times \(d^{\delta/2}/\log(2d)\), which tends to infinity. Thus every sufficiently large discriminant has a hit, and Section 16 gives a bounded representation. Section 1 handles the other residue classes modulo four of squarefree integers. The fixed square-class theorem and squarefree reduction in Sections 8 and 9 cover all positive integers. This proves existence of the threshold without a numerical value for \(N\).
+Apply the bound of Section 17.4 with \(\eta=\delta/2\) in \eqref{eq:state-lower}. The ratio of the lower bound to the upper bound for missing the word in Section 17.2 is at least a constant times \(d^{\delta/2}/\log(2d)\), which tends to infinity. Thus every sufficiently large discriminant in this family has a hit, and Section 16 gives a bounded representation. Section 1 handles the other residue classes modulo four of squarefree integers. The fixed square-class theorem and squarefree reduction in Sections 8 and 9 give representations for every sufficiently large integer.
 
-With the explicit \(s\) above we may take \(\delta=1/2048\). Thus all sufficiently large discriminants missing the word satisfy \(R(d)^{4096}\le d^{2047}\), while the strict reverse inequality holds for every sufficiently large remaining discriminant. The threshold may be ineffective, and the constants on both sides are independent of \(d\).
+With \(s=255/256\), Section 17.2 gives \(R(d)\ll d^{1/2-1/2048}\) when the word is absent. Absorbing the implied constant using \(1/2048>1/4096\), we find that all sufficiently large discriminants missing the word satisfy \(R(d)^{4096}\le d^{2047}\), while the strict reverse inequality holds for every sufficiently large remaining discriminant. Both thresholds are independent of \(d\).
 
 \textbf{Formal verification.} Lean defines \(R(d)\) as the length of a finite list without duplicates. Its membership theorem and, for \(A>0\), the uniqueness of \(Q=(d-P^2)/A\) show that it counts exactly the reduced states. For \(1\le A\le k=\lfloor\sqrt d\rfloor\) every congruence root \(b\) also has a unique center \(P=k-((k-b)\bmod A)\). The admissible centers are precisely the roots in \(k-A<P\le k\). As an offline cross-check, the counts of roots and actual reduced states agreed at every small denominator for the 612 relevant squarefree parameters with \(d\le1500\). All 271,948 distinct unordered reduced pairs satisfied the trace and commutator identities.
 
-The source verifies the same-box trace bound, the diagonal case of trace \(2d\), the determinant of the commutator, the index divisibility from a common stable line, the root criterion for invariant lines of the companion matrix, the integral certificate for simultaneous rational conjugacy, the cylinder-length loss from excluding two digits and the finite-box Cauchy inequality. The theorem \textbf{statement\_\allowbreak{}of\_\allowbreak{}size\_\allowbreak{}bounds} derives the assertion from \textbf{ReducedSizeLower} and \textbf{MissedSizeUpper}. Section 18 presents the discrete argument used in Lean. This completes the unconditional paper proof.
+The source verifies the same-box trace bound, the diagonal case of trace \(2d\), the determinant of the commutator, the index divisibility from a common stable line, the root criterion for invariant lines of the companion matrix, the integral certificate for simultaneous rational conjugacy, the cylinder-length loss from excluding two digits and the finite-box Cauchy inequality. The theorem \textbf{statement\_\allowbreak{}of\_\allowbreak{}size\_\allowbreak{}bounds} derives the assertion from \textbf{ReducedSizeLower} and \textbf{MissedSizeUpper}. Section 18 presents the discrete argument used in Lean.
 
 \section{Discrete counting and Lean verification}
 
 \subsection{Counting congruence roots at square scales}
 
 Let \(k^2<d<(k+1)^2\) with integers \(k,T\ge1\). Let \(S(X)\) count congruence roots as in Section 17.3 and let \(R(d)\) be the number of reduced states. The Lean theorem \texttt{root\_\allowbreak{}count\_\allowbreak{}comparison} gives
-\[
- S(dT^2)\le 128\, R(d)\,(\lfloor\log_2 k\rfloor+3)\,kT^2.
-\]
+\begin{equation}\label{eq:s18-1}
+ S(dT^2)\le 128\, R(d)\,(\lfloor\log_2 k\rfloor+3)\,kT^2,
+\end{equation}
 with a constant valid simultaneously for \(d,T\). This finite estimate supplies the reduced-state lower bound in place of the area argument.
 
 Choose \(1\le n\le dT^2\) and a root modulo it. Reduce its binary form while carrying an integral basis with first column \((u,v)\). Translation puts the middle parameter in \(k-A<P\le k\). If \(A>k\), put \(Q=(d-P^2)/A\). Then \(0<|Q|<A\), and exchanging the axes and adjusting signs strictly decreases the leading coefficient. When \(A\le k\) the state is reduced. For the reduced form \(F(u,v)=Au^2-2Puv-Qv^2\), use interchange and sign changes to obtain \(u,v\ge0\). Put \(h=\lfloor(k+P)/A\rfloor\). If \(v>0\) and \(u>hv\), the complete-quotient step replaces the vector by \((v,u-hv)\), decreasing its coordinate sum. Eventually \(v=0\) or \(0\le u\le hv\). All steps preserve \(|F(u,v)|=n\). For fixed form, vector and sign the root is unique. Two complements completing the first column to a basis of the same orientation differ by an integral multiple of it, so the half-middle coefficient is unique modulo \(n\). Changing signs allows at most one further root.
 
 On the axis there is only \((1,0)\). In every other row \(-F(u,v)\ge v^2\). Indeed, the concave quadratic in \(u\) given by \(-F\) is at least \(v^2\) at both endpoints \(0,hv\). When \(v^2\le4AT^2\), encode by the integer \(hv^2+u\). The bounds \(0\le u\le hv\) allow unique decoding, and \(Ah\le2k\). When \(v^2>4AT^2\), group by \(V=T2^j\le v<2V\) and record the sign of \(Au-Pv\). The identity
-\[
+\begin{equation}\label{eq:s18-2}
  (Au-Pv)^2=dv^2-An
-\]
+\end{equation}
 gives \(2|Au-Pv|\ge kv\). For fixed \(v\) and sign, distinct values of \(u\) give values of \(n\) spaced by at least \(kv\). Thus the integer \(v-V+V\lfloor n/(kV)\rfloor\) also decodes uniquely. Both codes lie in \([0,32kT^2)\), and \(v^2\le dT^2\) gives \(j\le\lfloor\log_2 k\rfloor\). Combining the two signs, separate codes for the axis and small rows, and the choice of reduced state gives the bound.
 
 Lean calls the remaining arithmetic lower bound \texttt{RootDensityLower}. For each integer \(m\ge1\) it requires a common threshold such that every squarefree \(d\equiv2,3\pmod4\) above it has some integer \(T\ge1\) satisfying
-\[
+\begin{equation}\label{eq:s18-3}
  (dT^2)^m\le d\,S(dT^2)^m .
-\]
+\end{equation}
 From this input \texttt{reduced\_\allowbreak{}lower\_\allowbreak{}of\_\allowbreak{}root\_\allowbreak{}density} proves \texttt{ReducedSizeLower}, including the absorption of the logarithm and the choice of threshold.
 
 \subsection{Exact coefficients at prime powers}
 
 Let \(\rho_d(n)\) count square roots of the discriminant parameter modulo \(n\). For our fundamental discriminants, if \(p=2\) or \(p\mid d\), put \(c_p=0\). At other primes, according as \(d\) is or is not a square in the units modulo \(p\), take \(c_p=1,-1\). Lean verifies for every prime and \(j\ge0\) that
-\[
+\begin{equation}\label{eq:s18-4}
  \rho_d(p^{j+1})=c_p^j(1+c_p),\qquad
  \rho_d(uv)=\rho_d(u)\rho_d(v)\quad ((u,v)=1,\ u,v>0).
-\]
+\end{equation}
 At an odd split prime, roots lift at every level. If \(x,y\) are roots, then \(p^{j+1}\mid(x-y)(x+y)\). The two factors cannot both be divisible by \(p\), so \(x\equiv y\) or \(-y\pmod{p^{j+1}}\). The two roots are distinct. For odd \(p\mid d\) the only root modulo \(p\) is zero, and a root modulo \(p^2\) would imply \(p^2\mid d\). At two there is one root modulo two and none modulo four. For coprime moduli Bézout's identity constructs a bijection between the root lists. The theorems \texttt{prime\_\allowbreak{}power\_\allowbreak{}root\_\allowbreak{}coefficient}, \texttt{localRoots\_\allowbreak{}multiplicative} and \texttt{rootTable\_\allowbreak{}length\_\allowbreak{}sum} verify the local formulas, multiplicativity and \(S(X)=\sum_{n\le X}\rho_d(n)\), respectively.
 
 \subsection{Reduced representatives in an integral conjugacy class}
 
 Let \(F,G\) be two reduced forms for the same \(d\) with mixed trace \(m\) and \(m^2\ne4d^2\). Write them as \(AX^2+BXY+CY^2\) and \(aX^2+bXY+cY^2\) and put
-\[
+\begin{equation}\label{eq:s18-5}
  r=Ab-aB,\quad s=Ac-aC,\quad t=Bc-bC.
-\]
+\end{equation}
 The resultant \(s^2-rt=m^2-4d^2\) is a nonzero integer. Eliminating the leading term gives
-\[
+\begin{equation}\label{eq:s18-6}
  (s^2-rt)y^3=(arx+(br-as)y)F(x,y)-(Arx+(Br-As)y)G(x,y).
-\]
+\end{equation}
 Interchanging \(x,y\) gives the other coordinate bound. If all coefficients and the two form values at the vector have absolute value at most \(K\), then \(H=\max(|x|,|y|)\) satisfies \(H^3\le12 K^4H\). The source uses the looser integer bound \(H\le12K^4\).
 
 For each column of an integral basis change one may take \(K=3k\) since both initial and final forms are reduced. Consider two candidate columns \((x,y),(X,Y)\) with positive denominators in the same dyadic interval and with \(Ax-Py,AX-PY\) of the same sign. The identity
-\[
+\begin{equation}\label{eq:s18-7}
  ((Ax-Py)Y)^2-d(yY)^2=A Y^2F(x,y)
-\]
+\end{equation}
 and \(|F|\le3k\) place the nonnegative quantities \(|Ax-Py|Y\) and \(|AX-PY|y\) at distance from \(\lfloor\sqrt{d(yY)^2}\rfloor\) at most \(8A\). Subtracting gives \(|xY-Xy|\le16\). Fix one column. The determinant with a second column takes at most 33 values. Columns with equal determinant differ by an integral multiple of the fixed primitive column. Their denominator difference is strictly smaller than its denominator, so they coincide. Including signs and the horizontal column yields at most \(134(1+\lfloor\log_2 H_0\rfloor)\) choices, where \(H_0=12(3k)^4\). Taking two columns gives
-\[
+\begin{equation}\label{eq:s18-8}
  \#\{\text{reduced ordered pairs in one integral conjugacy class}\}
  \le [134(1+\lfloor\log_2 H_0\rfloor)]^2.
-\]
-This proves \texttt{reduced\_\allowbreak{}orbit\_\allowbreak{}multiplicity} using only integers. Its bound with two logarithmic factors is still smaller than any fixed positive power asymptotically.
+\end{equation}
+This proves \texttt{reduced\_\allowbreak{}orbit\_\allowbreak{}multiplicity} using only integers. The squared logarithm is \(o(d^\epsilon)\) for every \(\epsilon>0\).
 
 For the continued-fraction covering, \texttt{surviving\_\allowbreak{}mass\_\allowbreak{}bound} checks a two-digit recurrence on the finite alphabet \(1,\ldots,M\). With initial denominators \(q>0,\ 0\le r\le q\), the first digit \(i\) gives denominators \(iq+r,q\) and interval length \(1/((iq+r)(iq+r+q))\). The sum over \(i\) telescopes, and the subcylinder of two ones occupies at least \(1/8\) of the parent. In \(m\) disjoint pairs of positions exclude the word \(11\). The remaining total length is at most \((7/8)^m/(q(q+r))\), uniformly for all finite \(M\ge1\).
 
 \subsection{All integral conjugacy classes at fixed mixed trace}
 
 For \(D=|4d^2-m^2|>0\) put \(J_d(D)=\sum_{t\mid D}\rho_d(t)\), with \(t\) running over positive divisors. The Lean theorem \texttt{fixed\_\allowbreak{}trace\_\allowbreak{}count} bounds the number of all reduced ordered pairs of mixed trace exactly \(m\) by
-\[
+\begin{equation}\label{eq:s18-9}
  2J_d(D)\,[134(1+\lfloor\log_2(12(3k)^4)\rfloor)]^2 .
-\]
-More precisely, it applies to any list of such pairs without repetitions. We give its lattice argument.
+\end{equation}
+More precisely, it applies to any list of such pairs without repetitions.
 
 Fix a reduced pair \((M,N)\). By simultaneous rational conjugacy, for another pair \((M',N')\) of the same mixed trace choose a nonsingular integral matrix \(H\) with \(MH=HM', NH=HN'\). After dividing out the common factor of the four entries there are four integer weights such that the weighted sum of the entries of \(H\) is one. Write \(t=\det H\), retaining its sign. Each column of \(B=MH\) is an integer combination of the columns of \(H\), and each row is an integer combination of the rows of \(H\). Thus
-\[
+\begin{equation}\label{eq:s18-10}
  H_{ij} B_{kl}-B_{ij}H_{kl}\equiv0\pmod t.
-\]
+\end{equation}
 First replace the first term by \(H_{kj}B_{il}\). The difference is an integral combination of column determinants. A second replacement gives the second term, with difference an integral combination of row determinants. Sum over \(i,j\) with the indicated weights. This gives an integer \(z\) such that \(MH\equiv zH\pmod t\), and likewise \(NH\equiv wH\pmod t\). From \(M^2=dI\) we get \((d-z^2)H\equiv0\). Multiplying \((MN-NM)H\equiv0\) on the left by the adjugate of the commutator gives \(\det(MN-NM)H\equiv0\). Taking weighted sums again gives \(t\mid D\) and \(z^2\equiv d\pmod{|t|}\). Use as label the signed integer \(t\) and the canonical representative \(0\le z<|t|\).
 
 Each label gives at most one simultaneous integral conjugacy class. Write \(M=(P,Q;A,-P)\). The entries of \(M-zI\) are coprime. A common even divisor would make \(A,Q\) even, contrary to the impossibility of \(d\equiv P^2\pmod4\). For an odd common divisor \(s>1\) we get from \(s\mid2P\) that \(s\mid P\), forcing \(s^2\mid d\). Suppose \(H,K\) have the same label. Form \(V\) from one column of each. Then \((M-zI)V\equiv0\pmod t\). Multiply on the right by \(\operatorname{adj}(V)\). Coprimality of the entries of \(M-zI\) gives \(t\mid\det V\). Thus each entry of \(\operatorname{adj}(H)K\) is divisible by \(t\) and \(H^{-1}K\) is integral. It has determinant one and simultaneously intertwines the two target pairs. Apply Section 18.3 to each label. There are \(2J_d(D)\) labels, as claimed.
 
-Furthermore \(J_d(D)\) satisfies a uniform subpower bound for all relevant \(d\). For coprime \(u,v\) every divisor of \(uv\) has the form \(ab\) with \(a\mid u,b\mid v\). Summing \(\rho_d(ab)=\rho_d(a)\rho_d(b)\) gives \(J_d(uv)\le J_d(u)J_d(v)\). At prime powers \(J_d(p^a)\le 2(a+1)\). Fix \(e\ge1\) and choose \(C\ge1\) such that for every \(a\ge1\) we have \([2(a+1)]^e\le C2^a\). For \(p>4^e\) the inequality \(2(a+1)\le4^a\) bounds the left side directly by \(p^a\). Remove one whole prime power at a time. Each \(p\le4^e\) contributes the factor \(C\) at most once, giving \(J_d(D)^e\le B_eD\) with constant independent of \(d,D\). Combining this with the exact count and absorbing logarithms, Lean's \(\texttt{fixed\_trace\_subpower}\) gives the following. For each \(e\ge1\) there is one threshold beyond which, for all \(|m|\le3d,\ m^2\ne4d^2\), the \(e\)th power of the fixed-trace reduced-pair count is at most \(d\).
+Furthermore \(J_d(D)\) satisfies a uniform subpower bound for all relevant \(d\). For coprime \(u,v\) every divisor of \(uv\) has the form \(ab\) with \(a\mid u,b\mid v\). Summing \(\rho_d(ab)=\rho_d(a)\rho_d(b)\) gives \(J_d(uv)\le J_d(u)J_d(v)\). At prime powers \(J_d(p^a)\le 2(a+1)\). Fix \(e\ge1\) and choose \(C\ge1\) such that for every \(a\ge1\) we have \([2(a+1)]^e\le C2^a\). For \(p>4^e\) the inequality \(2(a+1)\le4^a\) bounds the left side directly by \(p^a\). Remove one whole prime power at a time. Each \(p\le4^e\) contributes the factor \(C\) at most once, giving \(J_d(D)^e\le B_eD\) with constant independent of \(d,D\). Combining this with the exact count and absorbing logarithms, Lean's \texttt{fixed\_trace\_subpower} gives the following. For each \(e\ge1\) there is one threshold beyond which, for all \(|m|\le3d,\ m^2\ne4d^2\), the \(e\)th power of the fixed-trace reduced-pair count is at most \(d\).
 
-Suppose the boxes together contain distinct reduced states and have diameter at most \(H\) in each coefficient, with \(H^2\le d\). Same-box traces lie in \([2d-2H^2,2d+H^2]\). Only diagonal pairs have trace \(2d\), and the previous theorem covers the other traces. Suppose the boxes contain all \(R(d)\) states, with \(B\) boxes. For each fixed \(e\ge1\) and every sufficiently large \(d\) the theorem \(\texttt{coefficient\_box\_second\_moment}\) gives an integer \(W\) with \(W^e\le d\) such that
-\[
+Suppose the boxes together contain distinct reduced states and have diameter at most \(H\) in each coefficient, with \(H^2\le d\). Same-box traces lie in \([2d-2H^2,2d+H^2]\). Only diagonal pairs have trace \(2d\), and the previous theorem covers the other traces. Suppose the boxes contain all \(R(d)\) states, with \(B\) boxes. For each fixed \(e\ge1\) and every sufficiently large \(d\) the theorem \texttt{coefficient\_box\_second\_moment} gives an integer \(W\) with \(W^e\le d\) such that
+\begin{equation}\label{eq:s18-11}
  R(d)^2\le B\big(R(d)+(3H^2+1)W\big).
-\]
-This counts the ordered pairs directly, with Cauchy's inequality for the lower bound. The source also checks the exponent comparison. Suppose a packet missing the word has a cover with \(1\le H,\ H^4\le Cd,\ B^{2h}\le d^{h-1}\) for absolute constants \(h\ge2,C\). Taking \(q=8h\) gives, for sufficiently large such \(d\), the inequality \(R(d)^{2q}\le d^{q-1}\). This is \(\texttt{missed\_upper\_of\_coefficient\_cover}\).
+\end{equation}
+This counts the ordered pairs directly, with Cauchy's inequality for the lower bound. The source also checks the exponent comparison. Suppose a packet missing the word has a cover with \(1\le H,\ H^4\le Cd,\ B^{2h}\le d^{h-1}\) for absolute constants \(h\ge2,C\). Taking \(q=8h\) gives, for sufficiently large such \(d\), the inequality \(R(d)^{2q}\le d^{q-1}\). This is \texttt{missed\_upper\_of\_coefficient\_cover}.
 
 \subsection{Rational endpoints and a grid cover uniform in the digits}
 
-Lean uses a finite cover. For a reduced state \(F=(A,P,Q)\) put \(x=A/(k+P),\ y=Q/(k+P)\). Both belong to \([0,1]\), and \(y\) is the first projection with \(A,Q\) interchanged. The interchanged form is still reduced. Write the next state as \((A',P',Q')\) with digit \(a\). The identities \(AA'=d-P'^2,\ aA=P+P'\) give
-\[
+Lean uses a finite cover. For a reduced state \(F=(A,P,Q)\) put \(x=A/(k+P),\ y=Q/(k+P)\). Both belong to \([0,1]\), and \(y\) is the first projection with \(A,Q\) interchanged. The reduction inequality is symmetric in \(A,Q\). Write the next state as \((A',P',Q')\) with digit \(a\). The identities \(AA'=d-P'^2,\ aA=P+P'\) give
+\begin{equation}\label{eq:s18-12}
  \left(x-\frac{1}{a+A'/(k+P')}\right)(k+P)\big(a(k+P')+A'\big)=d-k^2.
-\]
+\end{equation}
 The right side lies between zero and \(2k\), and the product of the two denominator factors on the left is at least \(k^2\). Thus the one-step error is at most \(2/k\). On \([0,1]\) the map \(u\mapsto1/(a+u)\) is 1-Lipschitz. For each \(m\) the first projection of every reduced state missing the word is therefore within \(4m/k\) of an allowed cylinder of length \(2m\). Applying the same result to the interchanged form treats the second projection. It suffices to group successive digits into disjoint pairs and exclude \((1,1)\) in each pair.
 
 The reverse estimate is also uniform. From \(AQ=d-P^2\) we have
-\[
+\begin{equation}\label{eq:s18-13}
  0\le P+(k+P)xy-k=(d-k^2)/(k+P)\le2.
-\]
+\end{equation}
 Let \(u,v,P'\) be the corresponding data for a second state. If \(k|x-u|,k|y-v|\le E\), then \(k|xy-uv|\le2E\). Subtract the two remainder identities and use \(1+uv\ge1\) and \(P\le k\) to obtain \(|P-P'|\le4E+2\). Since \(A=(k+P)x,\ Q=(k+P)y\), all three coefficient differences are at most \(6E+2\). The two estimates are \texttt{missed\_\allowbreak{}cylinder\_\allowbreak{}approximation} and \texttt{coefficients\_\allowbreak{}close\_\allowbreak{}of\_\allowbreak{}projections}.
 
-Take arbitrary integers \(K,M\ge1\) and grid scale \(N=K^4\). Label a one-dimensional cell by \(\lfloor Nv\rfloor\). For each allowed word on \(1,\ldots,M\) of length \(2m\) and each tail \(v\in[0,1]\), the theorem \(\texttt{surviving\_grid\_cover}\) supplies a single list containing all required labels, of length at most
-\[
- 14K^4(7/8)^m+9\,7^{2m}K^3.                                    \tag{5}
-\]
+Take arbitrary integers \(K,M\ge1\) and grid scale \(N=K^4\). Label a one-dimensional cell by \(\lfloor Nv\rfloor\). The theorem \texttt{surviving\_grid\_cover} supplies one list containing the labels for all allowed words of length \(2m\) on \(1,\ldots,M\) and all tails \(v\in[0,1]\). Its length is at most
+\begin{equation}\label{eq:grid-cover}
+ 14K^4(7/8)^m+9\,7^{2m}K^3.
+\end{equation}
 Write the prefix map as \((p+u v)/(q+r v)\) with \(q\ge1,0\le r\le q,|pr-uq|=1\). If the terminal denominator satisfies \(q\le K^2\), all its values are within \(1/q^2\) of \(p/q\), using at most \(2N/q^2+5\) grid labels. Since \(q^2\le N\) and the cylinder length is \(1/(q(q+r))\), this count is at most \(14N\) times the cylinder length. Summing over allowed terminal states and using the contraction from Section 18.3 gives the first term.
 
-For the remaining words, stop when the denominator first exceeds \(K^2\). If the preceding denominator is \(q\le K^2\), then the next digit \(a\) satisfies \(aq+r>K^2\) and hence \(1/(a+v)\le2q/K^2\). All crossing subcylinders of this prefix lie within \(2/(K^2 q)\) of \(p/q\). Together they use at most \(4K^2/q+5\) grid labels. Give each digit \(i\) weight \(w_i=8^{\lfloor\log_4 i\rfloor}\). Then \(w_i^2\le i^3\) and \(\sum_{i=1}^M1/w_i\le6\), since a full block \([4^j,4^{j+1})\) contributes \(3/2^j\). The prefix weight product \(W\) satisfies \(W^2\le q^3\), so when \(q\le K^2\) we have \(W\le Kq\). Multiplying the label count by \(W\) gives at most \(9K^3\). Induct on the remaining length \(L\) and sum over children with weights \(1/w_i\). The number of possible crossing-prefix labels times \(W\) is at most \(9\cdot7^L K^3\). The empty prefix has weight one, so putting \(L=2m\) proves (5), uniformly in the alphabet cutoff and the last partial quotient.
+For the remaining words, stop when the denominator first exceeds \(K^2\). If the preceding denominator is \(q\le K^2\), then the next digit \(a\) satisfies \(aq+r>K^2\) and hence \(1/(a+v)\le2q/K^2\). All crossing subcylinders of this prefix lie within \(2/(K^2 q)\) of \(p/q\). Together they use at most \(4K^2/q+5\) grid labels. Give each digit \(i\) weight \(w_i=8^{\lfloor\log_4 i\rfloor}\). Then \(w_i^2\le i^3\) and \(\sum_{i=1}^M1/w_i\le6\), since a full block \([4^j,4^{j+1})\) contributes \(3/2^j\). The prefix weight product \(W\) satisfies \(W^2\le q^3\), so when \(q\le K^2\) we have \(W\le Kq\). Multiplying the label count by \(W\) gives at most \(9K^3\). Induct on the remaining length \(L\) and sum over children with weights \(1/w_i\). The number of possible crossing-prefix labels times \(W\) is at most \(9\cdot7^L K^3\). The empty prefix has weight one, so putting \(L=2m\) proves \eqref{eq:grid-cover}, uniformly in the alphabet cutoff and the last partial quotient.
 
-Set \(j=\lfloor\log_2 k/512\rfloor,\ n_0=2^j,\ K=n_0^{64},\ N=n_0^{256},\ m=8j\). Then \(N^2\le k<2^{512}N^2\). By \(2(7/8)^8\le1\) and \(7^{16j}\le n_0^{48}\) the right side of (5) is at most \(23n_0^{255}\). Group states by one grid label for each projection. The difference in either projection for two members of a group, multiplied by \(k\), is at most \(8m+k/N\le(2^{512}+64)N\). We may therefore take \(H=6(2^{512}+64)N+2\) with \(H^4\le C d\), where \(C=(6(2^{512}+64)+2)^4\). The number of boxes satisfies \(B\le529n_0^{510}\). When \(n_0\ge529\), we have \(B^{1024}\le(n_0^{1024})^{511}\le d^{511}\).
+Set \(j=\lfloor\log_2 k/512\rfloor,\ n_0=2^j,\ K=n_0^{64},\ N=n_0^{256},\ m=8j\). Then \(N^2\le k<2^{512}N^2\). By \(2(7/8)^8\le1\) and \(7^{16j}\le n_0^{48}\) the right side of \eqref{eq:grid-cover} is at most \(23n_0^{255}\). Group states by one grid label for each projection. The difference in either projection for two members of a group, multiplied by \(k\), is at most \(8m+k/N\le(2^{512}+64)N\). We may therefore take \(H=6(2^{512}+64)N+2\) with \(H^4\le C d\), where \(C=(6(2^{512}+64)+2)^4\). The number of boxes satisfies \(B\le529n_0^{510}\). When \(n_0\ge529\), we have \(B^{1024}\le(n_0^{1024})^{511}\le d^{511}\).
 
 The theorem \texttt{missed\_\allowbreak{}coefficient\_\allowbreak{}cover} checks this construction, giving \texttt{missed\_\allowbreak{}size\_\allowbreak{}upper} unconditionally. The exponent comparison of Section 18.4 takes \(h=512, q=4096\) and yields, for sufficiently large discriminants missing the word, \(R(d)^{8192}\le d^{4095}\). The paper argument in Section 17.5 uses different constants. Both power savings suffice for Theorem 21.
 
 \subsection{Reduction to a congruence-root density}
 
 Keeping the explicit exponents, the only hypothesis of \texttt{statement\_\allowbreak{}of\_\allowbreak{}single\_\allowbreak{}density} is \texttt{RootDensityAt 16384}. In real inequalities it asks for one threshold such that every squarefree \(d\equiv2,3\pmod4\) above it has an integer \(T\ge1\) with
-\[
+\begin{equation}\label{eq:s18-15}
  \frac{S_d(dT^2)}{dT^2}\ \ge\ d^{-1/16384}.
-\]
+\end{equation}
 The definition uses the equivalent integer-power inequality. One may also start at an arbitrary scale. If \(X\ge d>0\), take \(T=1+\lfloor\sqrt{\lfloor X/d\rfloor}\rfloor\). Then \(X\le dT^2\le4X\). Thus it suffices for each large \(d\) to find some \(X\ge d\) satisfying \(X^{32768}\le d S_d(X)^{32768}\). Monotonicity of the root table and \(4^{32768}\le d\) imply the preceding fixed-exponent inequality. These steps are \texttt{round\_\allowbreak{}root\_\allowbreak{}density\_\allowbreak{}scale} and \texttt{statement\_\allowbreak{}of\_\allowbreak{}arbitrary\_\allowbreak{}scale\_\allowbreak{}density}. The sufficient exponents at square and arbitrary scales are 16384 and 32768, respectively.
 
-Section 18.2 verifies the local coefficients, coprime multiplicativity and the actual summation table. Section 19 identifies the signs with a periodic quadratic character and relates the density, via finite convolution and an ordered-series limit, to the uniform lower bound of Section 17.4. Nonvanishing \(L(1,\chi)\ne0\) for each character separately cannot give the common threshold needed here. Section 20 proves that such a threshold exists and derives the unconditional \texttt{Statement} in Lean.
+The scale \(X\) may depend on \(d\). The threshold for \(d\) must be common to the family.
 
 \section{Periodic characters, square factors and the fixed-discriminant mean}
 
@@ -993,10 +991,10 @@ Hence partial sums from one to any upper endpoint have absolute value at most \(
 Put \(D_2 f(k^2)=f(k)\) and on positive nonsquares set \(D_2 f=0\).
 Let \(*\) denote Dirichlet convolution and let \(\mathbf1\) be the constant one function on positive integers.
 For every positive modulus Lean verifies
-\[
+\begin{equation}\label{eq:s19-1}
  \rho_d=\mu^2*\chi_d=(D_2\mu)*\mathbf1*\chi_d,\qquad
  (D_2\mathbf1)*\rho_d=\mathbf1*\chi_d .
-\]
+\end{equation}
 Here \(\mu^2\) denotes the pointwise square. At \(p^{j+1}\) the right side of the first identity,
 \(\mu^2*\chi_d\), has two potentially nonzero summands. Their sum is
 \(\chi_d(p)^j(1+\chi_d(p))\), exactly the verified root count. Coprime multiplicativity extends the equality to every positive modulus.
@@ -1009,9 +1007,9 @@ Put \(A_d(X)=\sum_{k=1}^{\lfloor\sqrt X\rfloor}S_d(\lfloor X/k^2\rfloor)\).
 Rearranging the convolution over the hyperbola \(ab\le X\) gives
 \(A_d(X)=\sum_{b\le X}\chi_d(b)\lfloor X/b\rfloor\).
 Write \(H_d(V)=\sum_{b\le V}\chi_d(b)/b\). For \(1\le V\le X\) we have
-\[
+\begin{equation}\label{eq:s19-2}
  \left|A_d(X)/X-H_d(V)\right|\le V/X+8d/(V+1).
-\]
+\end{equation}
 Each of the first \(V\) terms has rounding error at most one. In the tail, first fix \(a\).
 The inner character sum ranges over \(V<b\le X/a\) and has absolute value at most \(8d\).
 Only \(a\le X/(V+1)\) contribute. By bounded partial sums and Dirichlet's test,
@@ -1020,9 +1018,9 @@ Taking \(V=\lfloor\sqrt X\rfloor\) gives \(A_d(X)/X\to L_d\).
 
 Finite inequalities suffice to pass from this limit to the unweighted root count. If for every \(Y\ge d\) we have
 \(B S_d(Y)\le Y\), then
-\[
+\begin{equation}\label{eq:s19-3}
  B A_d(X)\le 2X+\lfloor\sqrt X\rfloor B S_d(d).
-\]
+\end{equation}
 Indeed, for \(k\ge2\) we have
 \(\lfloor X/k^2\rfloor\le\lfloor X/(k-1)\rfloor-\lfloor X/k\rfloor\),
 and summing gives the main term. Each scale below \(d\) contributes at most \(B S_d(d)\).
@@ -1043,106 +1041,89 @@ For the four-factor convolution \(\mathbf1*\chi_d*\chi_e*\chi_{de}\), suppose a 
 \(-1\). The four local values can then be paired into opposites. For a pair \((-b,b)\) the convolution coefficient of degree \(j\)
 is \(b^j\sum_{i=0}^j(-1)^i\). For odd \(j\) it vanishes, and for even \(j\) it is nonnegative.
 If both character values are nonnegative, every term is nonnegative. Multiplicativity gives nonnegative coefficients at every integer.
-The source verifies these arithmetic facts used in the two branches of the exceptional-character argument.
 
-
-\section{A disk argument for the uniform bound and the completed formalization}
+\section{A disk estimate uniform in the discriminant}
 
 Put \(\varepsilon=1/131072\) and let \(d\) range over positive squarefree integers congruent to two or three modulo four. We prove the existence, independently of \(d\), of constants \(c>0,D\) such that
-\[
+\begin{equation}\label{eq:s20-1}
  d\ge D\quad\Longrightarrow\quad L_d\,d^{2\varepsilon}\ge c.
-\]
+\end{equation}
 This gives the exponent needed in Section 19. The argument uses a disk centered at two with radius \(3/2\) and one fixed real point near one.
 
 \subsection{Identifying the ordered limit with an analytic value}
 
 Write \(B_\chi(x)=\sum_{n\le x}\chi(n)\). For a nonprincipal real character of period \(q\) we have \(|B_\chi(x)|\le\min(x,q)\). Partial summation gives
-\[
+\begin{equation}\label{eq:s20-2}
  L_\chi(s)=s\int_1^\infty B_\chi(x)x^{-s-1}\,dx .
-\]
+\end{equation}
 The integral converges uniformly on compact subsets of \(\Re s>0\), defines a holomorphic function there, and agrees with the Dirichlet series on \(\Re s>1\). At \(s=1\) the boundary term in partial summation is \(B_\chi(X)/X\to0\), so \(L_{\chi_d}(1)=L_d\). The formal proof verifies the identity by an equivalent residue comparison. Put \(A(X)=\sum_{n\le X}(\mathbf1*\chi)(n)\). Section 19 gives \(A(X)/X\to L_d\). For \(s>1\) multiply \(s\int_1^\infty A(x)x^{-s-1}dx=\zeta(s)L_\chi(s)\) by \(s-1\). Write \(A(x)=x(L_d+o(1))\), discard a bounded initial interval, and bound the remaining integral by the supremum of the tail error. The left side tends to \(L_d\). The right side tends to \(L_\chi(1)\) since \(\zeta\) has residue one at one. This also applies to the nonprincipal product character below.
 
 On the positive real axis the integral is real. On \(\Re s\ge1/2,\ |s|\le4\) it gives \(|L_\chi(s)|\le 8q\). Furthermore, using \(\min(x,q)\le q^\varepsilon x^{1-\varepsilon}\) at \(s=1\) gives
-\[
+\begin{equation}\label{eq:s20-3}
  |L_\chi(1)|\le q^\varepsilon\int_1^\infty x^{-1-\varepsilon}dx
  =q^\varepsilon/\varepsilon .
-\]
+\end{equation}
 The nonnegative coefficients and the square subseries in Section 17.4 imply \(L_d>0\). Lean uses mathlib's nonvanishing theorem at one for general nonprincipal Dirichlet characters and the nonnegative-mean limit of Section 19 to establish the sign.
 
 \subsection{Estimating the residue using nonnegative Taylor coefficients}
 
 Let \(F(s)=\sum a_n n^{-s}\) converge absolutely for \(\Re s>1\) with \(a_n\ge0,\ a_1=1\). Suppose \(P(s)=(s-1)F(s)\) extends holomorphically to a neighborhood of the closed disk above, with \(P(1)=H\in\mathbb R\). Assume \(|P|\le M\) both on the boundary circle and at one. The function
-\[
+\begin{equation}\label{eq:s20-4}
  G(s)=\frac{P(s)-P(1)}{s-1},\qquad G(1)=P'(1)
-\]
+\end{equation}
 is holomorphic in that neighborhood. The boundary circle has minimum distance \(1/2\) from one, so \(|G|\le4M\) on the circle. Put \(b_j=\Re((-1)^jG^{(j)}(2)/j!)\). Cauchy's estimate gives \(|b_j|\le4M/(3/2)^j\). Near two we have \(F=G+H/(s-1)\), so
-\[
+\begin{equation}\label{eq:s20-5}
  b_j+H=\frac{1}{j!}\sum_{n\ge1}a_n n^{-2}(\log n)^j\ge0,
  \qquad b_0+H\ge1 .
-\]
+\end{equation}
 Absolute convergence on smaller half-planes within \(\Re s>1\) justifies termwise differentiation. If \(1<t\le9/8\) and \(\Re P(2-t)\ge0\), then
 \(\Re G(2-t)\le H/(t-1)\). For \(K\ge1\) the absolute Taylor tail is at most
-\[
+\begin{equation}\label{eq:s20-6}
  \sum_{j\ge K}4M\bigl(t/(3/2)\bigr)^j\le16M(3/4)^K.
-\]
+\end{equation}
 If this quantity is at most \(1/2\), then
-\[
+\begin{equation}\label{eq:s20-7}
  1\le\sum_{j<K}(b_j+H)t^j
  \le \frac{H}{t-1}+\frac12+H\frac{t^K-1}{t-1}.
-\]
+\end{equation}
 Thus \(H t^K\ge(t-1)/2>0\), which also proves positivity of the residue.
 
 Suppose \(M=Cd^2\) with fixed \(C>0\) and take \(j=\lfloor\log_2d\rfloor,\ u=2^j,\ K=32j\). We have \(u\le d<2u\) and \((3/4)^{32}\le1/8\), so \(16M(3/4)^K\le64C/u\). For \(d\ge\max(2,\lceil256C\rceil)\) this is at most \(1/2\). If also \(t^{32\cdot131072}\le2\), then \((t^K)^{131072}\le u\le d\). The following estimate therefore applies to both character branches:
-\[
-             H\,d^\varepsilon\ \ge\ (t-1)/2 . \tag{6}
-\]
+\begin{equation}\label{eq:residue-bound}
+             H\,d^\varepsilon\ \ge\ (t-1)/2 .
+\end{equation}
 
 \subsection{Fixing a possible exception before varying the discriminant}
 
 Define \(Z(s)=(s-1)\zeta(s)\) to have value one at one. By the integral representation in Section 17.4, \(Z\) is holomorphic on a neighborhood of the closed disk, so one constant \(Z_0\ge1\) bounds it on the boundary and at one. Since \(Z(1)=1\), continuity gives a fixed \(1<T\le9/8\) such that every \(1\le t\le T\) satisfies \(t^{32\cdot131072}\le2\) and \(\Re Z(2-t)>0\).
 
-If no character in this family has a real zero in \(2-T\le s<1\), fix \(t=T\). By \(L_d>0\), real-valuedness and the intermediate value theorem, \(L_{\chi_d}(2-T)>0\). Take \(P=ZL_{\chi_d}\), giving \(\Re P(2-T)\ge0\). The identity \(\mathbf1*\chi_d=(D_2\mathbf1)*\rho_d\) of Section 19 shows that \(F\) has nonnegative coefficients and first coefficient one. By Section 20.1 it suffices to take \(M=32Z_0d^2\). In (6), \(H=L_d\), so every sufficiently large \(d\) satisfies \(L_d d^{2\varepsilon}\ge(T-1)/2\).
+If no character in this family has a real zero in \(2-T\le s<1\), fix \(t=T\). By \(L_d>0\), real-valuedness and the intermediate value theorem, \(L_{\chi_d}(2-T)>0\). Take \(P=ZL_{\chi_d}\), giving \(\Re P(2-T)\ge0\). The identity \(\mathbf1*\chi_d=(D_2\mathbf1)*\rho_d\) of Section 19 shows that \(F\) has nonnegative coefficients and first coefficient one. By Section 20.1 it suffices to take \(M=32Z_0d^2\). In \eqref{eq:residue-bound}, \(H=L_d\), so every sufficiently large \(d\) satisfies \(L_d d^{2\varepsilon}\ge(T-1)/2\).
 
 If there is a zero, fix one parameter \(e\) and one \(1<t\le T\) with \(L_{\chi_e}(2-t)=0\). Henceforth take \(d>2e\). By Section 19, \(\chi_{de}=\chi_d\chi_e\) is nonprincipal and real with period dividing \(4de\), even when \(de\) has square factors. Put
-\[
+\begin{equation}\label{eq:s20-9}
  P=ZL_{\chi_d}L_{\chi_e}L_{\chi_{de}} .
-\]
-The four-factor Dirichlet convolution is nonnegative by Section 19, and \(P(2-t)=0\). The three character functions have absolute values at most \(32d,32e,32de\), respectively, on the boundary and at one. Thus in (6) we may take \(M=Cd^2,\ C=32^3Z_0e^2\), obtaining
-\[
+\end{equation}
+The four-factor Dirichlet convolution is nonnegative by Section 19, and \(P(2-t)=0\). The three character functions have absolute values at most \(32d,32e,32de\), respectively, on the boundary and at one. Thus in \eqref{eq:residue-bound} we may take \(M=Cd^2,\ C=32^3Z_0e^2\), obtaining
+\begin{equation}\label{eq:s20-10}
  (t-1)/2\le L_d L_e L_{\chi_{de}}(1)d^\varepsilon.
-\]
+\end{equation}
 On the other hand \(|L_{\chi_{de}}(1)|\le B d^\varepsilon\), where \(B=(4e)^\varepsilon/\varepsilon\). Consequently
-\[
+\begin{equation}\label{eq:s20-11}
  L_d d^{2\varepsilon}\ge \frac{t-1}{2L_eB}>0 .
-\]
-Here \(e,t,L_e,B,C\) are all fixed before the universal quantifier on \(d\). Raising the threshold to the maximum of \(2e+1\) and the threshold of (6) gives one constant and one threshold for the family. This dichotomy proves existence without computing an exceptional zero or a numerical threshold.
+\end{equation}
+Here \(e,t,L_e,B,C\) are all fixed before the universal quantifier on \(d\). Raising the threshold to the maximum of \(2e+1\) and the threshold of \eqref{eq:residue-bound} gives one constant and one threshold for the family.
 
-\subsection{The final theorem and its verification}
+\subsection{Bounded representations for all sufficiently large integers}
 
-Since \(2\varepsilon=1/65536\), substituting these \(c,D\) in Section 19 gives, for every sufficiently large relevant \(d\), some \(X\ge d\) with \(X^{32768}\le d\,S_d(X)^{32768}\). In the source this is the theorem \textbf{arbitrary\_\allowbreak{}scale\_\allowbreak{}density}. Section 18.6 rounds the scale up to \(dT^2\). Section 18.1 now gives a lower bound for the number of reduced states incompatible with the missed-word upper bound in Section 18.5. Section 16 constructs an integral representation from the hit, and Sections 8 and 9 cover square multiples and the finitely many small squarefree kernels. This proves
-\[
+Since \(2\varepsilon=1/65536\), substituting these \(c,D\) in Section 19 gives, for every sufficiently large relevant \(d\), some \(X\ge d\) with \(X^{32768}\le d\,S_d(X)^{32768}\). In the source this is the theorem \textbf{arbitrary\_\allowbreak{}scale\_\allowbreak{}density}. Section 18.6 rounds the scale up to \(dT^2\). Section 18.1 gives a lower bound for the number of reduced states incompatible with the missed-word upper bound in Section 18.5. Section 16 constructs an integral representation from the hit, and Sections 8 and 9 cover square multiples and the finitely many small squarefree kernels. This proves
+\begin{equation}\label{eq:s20-12}
  \exists N\in\mathbb Z\quad \forall n\in\mathbb Z,\quad n\ge N
  \ \Longrightarrow\
  \exists x,y,z\in\mathbb Z,\quad
  n=x^2+y^2-z^2,\qquad \max\{x^2,y^2,z^2\}\le n .
-\]
+\end{equation}
 
-\subsection*{Source index}
+The Lean theorem \texttt{Erdos1148.erdos1148} has this type after unfolding \texttt{Statement} and \texttt{Represented}.
 
-\textbf{Erdos1148.lean} defines the original statement and handles square classes, reduced forms, the forbidden-word upper bound and the root-table comparison.
-
-\textbf{Erdos1148Mean.lean} proves the square-supported convolution and hyperbola mean.
-
-\textbf{Erdos1148Density.lean} identifies the periodic character and the fixed-discriminant limit.
-
-\textbf{Erdos1148Siegel.lean} proves nonprincipality of the product character and nonnegativity of the four-factor coefficients.
-
-\textbf{Erdos1148Analysis.lean} establishes the integral representation, reality and absolute bounds.
-
-\textbf{Erdos1148Pole.lean} proves (6) with an explicit truncation length.
-
-In \textbf{Erdos1148Proof.lean}, \textbf{uniform\_\allowbreak{}quadratic\_\allowbreak{}lower} completes the dichotomy of Section 20.3 and \textbf{erdos1148} proves the original assertion. The same file checks the proof term once more against the expanded type with integer quantifiers.
-
-Run \textbf{python3 check\_\allowbreak{}lean.py} in the project directory to recompile the seven modules offline and replay their kernel checks. Verification used Lean 4.33.0 and mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d. Reproduction on another machine requires the same Lean version and compiled mathlib dependencies. Set LEAN\_\allowbreak{}BIN to the local Lean executable and LEAN\_\allowbreak{}PATH to the compiled library directories. The compilation log, source SHA-256 hashes and axiom audit are in lean-check.txt.
 \reinacknowledgments{The author used GPT 6.2 Astra to explore proof strategies, develop the Lean formalization, and prepare the manuscript.}
 \end{document}
