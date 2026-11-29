@@ -1,74 +1,19 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
-%
-\documentclass[
-  11pt,
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{lmodern}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math}
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{xcolor}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
-\hypersetup{
-  pdftitle={From Proof Search to Lean Verification: Human--AI Collaboration on Erdős Problem 1148},
-  pdfauthor={Tao Ren},
-  colorlinks=true,
-  linkcolor={Maroon},
-  filecolor={Maroon},
-  citecolor={Blue},
-  urlcolor={Blue},
-  pdfcreator={LaTeX via pandoc}}
-\urlstyle{same} % disable monospaced font for URLs
-\usepackage[margin=1in]{geometry}
-\usepackage{longtable,booktabs,array}
-\usepackage{calc} % for calculating minipage widths
-% Correct order of tables after \paragraph or \subparagraph
-\usepackage{etoolbox}
-\makeatletter
-\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
-\makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-
-\title{From Proof Search to Lean Verification: Human--AI Collaboration
-on Erdős Problem 1148}
-\author{Tao Ren}
+% From the repository root run pdflatex -output-directory=case-study case-study/paper.tex,
+% bibtex case-study/paper, then the same pdflatex command twice.
+\PassOptionsToPackage{pdfencoding=unicode}{hyperref}
+\documentclass[singlecolumn]{reinpaper}
+\usepackage[english]{babel}
+\usepackage{longtable,booktabs,array,calc}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{From Proof Search to Lean Verification: Human--AI Collaboration on Erdős Problem 1148}
+\author{Tao REN}
+\reinaffiliation{AI Research, Rein Protocol Foundation}
+\reinemails{\href{mailto:tempest.ren@rein-protocol.org}{tempest.ren@rein-protocol.org}}
+\reinshorttitle{From Proof Search to Lean Verification}
+\reintrack{AI-assisted mathematical research}
+\reinstatus{PREPRINT}
+\reingithub{https://github.com/tempest2023/erdos-1148}
 \date{November 2026}
 
 \begin{document}
@@ -105,13 +50,10 @@ assistant first reported that the unconditional theorem had passed Lean.
 All three reports concerned exactly the same goal. What changed between
 them was the evidence available for crossing each finish line.
 
-Erdős Problem 1148 asks whether there exists an integer \(N\) such that
+Erdős Problem 1148 \citep{bloom1148} asks whether there exists an integer \(N\) such that
 every integer \(n\ge N\) admits integers \(x,y,z\) satisfying
-\[n=x^2+y^2-z^2,\qquad \max(x^2,y^2,z^2)\le n.\] The boundedness
-condition makes the problem interesting: for example, 6563 has no such
-representation. Chojecki had already proved the eventual assertion using
-a point-counting consequence of Duke's equidistribution theorem; a
-public unconditional Lean proof was also available {[}1--3{]}. This
+\[n=x^2+y^2-z^2,\qquad \max(x^2,y^2,z^2)\le n.\] The bound on the squares rules out some integers, including 6563. \citet{chojecki2026} had already proved the eventual assertion using
+a point-counting consequence of Duke's equidistribution theorem. The public Lean development also included an unconditional proof \citep{alexeev2026}. This
 supplied a known mathematical destination for the experiment. The
 research question here is how a guided proof session reached it, which
 changes of direction mattered, and what its final certificate
@@ -127,14 +69,13 @@ prompt as a human insight would change the history of the proof.
 \section{Protocol and evidence}\label{protocol-and-evidence}}
 
 The author requested a fresh GPT-6.2 Astra conversation with the problem
-statement and an offline constraint. Its opening message (position 0)
+statement and an offline constraint. The opening message at P0
 prohibited web search, remote research services, downloads, consultation
 of prior solutions or formalizations of this problem, and reading other
 conversations. It allowed installed Lean and mathlib, required source
 and a self-contained paper, and asked for an explicit account of any
 gap. Here \emph{offline} describes the research tools and source-access
-instructions in the designated session. The interaction used a model
-service; the record does not establish air-gapped inference.
+instructions in the designated session. The interaction used a model service. The record does not establish air-gapped inference.
 
 There were two contexts. Before selecting the problem, the
 \textbf{coordinating context} retrieved the prize catalog and extracted
@@ -143,8 +84,7 @@ declarations. Those lines identify packet entropy and full support as
 the route to removing a Duke hypothesis. The \textbf{proof context}
 received the statement and the restrictions in its launch prompt.
 Messages carrying later suggestions arrived through T3 from the
-coordinator. At positions 35--36 the author asked about model memory;
-the proof assistant replied that it could not reliably recall a complete
+coordinator. At positions 35--36 the author asked about model memory. The proof assistant replied that it could not reliably recall a complete
 solution or the problem's public status. Self-report cannot identify
 training exposure. The resulting theorem has no dependency on the public
 proof. The record supports a separate derivation in the proof context,
@@ -153,13 +93,11 @@ with methodological exposure in the upstream coordinator.
 Our evidence consists of the original T3 messages, selected command
 activity, a per-response accounting summarized by turn and stage, the
 finished source, and a later kernel replay. Numbers prefixed by P below
-are positions in the proof conversation; they include intervening tool
-activity and are not counts of prompts. We identified transitions by
+are positions in the proof conversation. Tool actions also occupy positions in that sequence. The conversation remains private. The accompanying ledger reports usage by turn. We identified transitions by
 changes in the mathematical statement claimed or checked, then compared
 the preceding instructions with the response. We distinguished direct
 web/mobile user messages from agent-originated messages delivered
-through T3. This locates a proposal's entry into the proof session; it
-cannot establish the private origin of every idea. User-facing messages
+through T3. We could trace when a proposal reached the proof session even when its origin remained uncertain. User-facing messages
 were in Chinese. The descriptions below are English paraphrases.
 
 \hypertarget{three-changes-in-the-search}{%
@@ -170,9 +108,7 @@ search}\label{three-changes-in-the-search}}
 \subsection{Density one left the original question
 open}\label{density-one-left-the-original-question-open}}
 
-The first construction chose \(x=\lfloor\sqrt n\rfloor\). It represented
-three of four residual classes; moving the square produced prime
-constraints on the remaining cases. The estimated number of exceptions
+The first construction chose \(x=\lfloor\sqrt n\rfloor\). This choice covered three of the four residue classes. Moving the square introduced prime constraints in the remaining cases. The estimated number of exceptions
 up to \(X\) fell to \(O(X/(\log X)^2)\). An infinite sparse sequence of
 failures is compatible with that estimate. The answer at P36 correctly
 retained this obstruction. When the author authorized a change of
@@ -196,24 +132,18 @@ sufficiently large integers.
 target}\label{a-failed-converse-helped-select-a-useful-target}}
 
 Searching a single class of forms excluded valid representations.
-Widening a modular window produced an equivalence (P200), yet the
+At P200 a wider modular window produced an equivalence, but the
 existence of a hit for each discriminant remained open. At P319 the
-coordinating context supplied a sharper idea: after appropriate integral
-basis changes, two consecutive continued-fraction digits equal to one
-suffice. The prompt supplied the three candidate bases, the parity
+coordinating context proposed using integral changes of basis to obtain a representation whenever two consecutive continued-fraction digits equal one. The prompt supplied the three candidate bases, the parity
 checks to perform, and the instruction to look for represented integers
 whose cycles avoid the word. The proof session checked the basis changes
-and reported such an integer at P341: \[6683=44^2+74^2-27^2.\] Its exact
+and at P341 exhibited the representation \[6683=44^2+74^2-27^2.\] Its exact
 enumeration found no adjacent ones in the reduced cycles for that
-parameter. The identity and the negative search play different roles:
-the identity gives a witness for representation; excluding the word
-requires enumerating all reduced states. Together they prevented a
-sufficient condition from silently becoming a necessary one.
+parameter. The identity proves representability. The exhaustive search shows that the two-digit condition can fail for a represented integer.
 
-An intermediate proof obtained a hit for sufficiently large parameters
-splitting at three prescribed primes (P423). Its threshold depended on
-that choice. After the author's short instruction to continue (P425),
-the proof session proposed a different comparison (P454). Write \(R(d)\)
+At P423 the proof session obtained a hit for sufficiently large parameters
+splitting at three prescribed primes. Its threshold depended on
+that choice. The author asked the session to continue at P425. At P454 it proposed comparing two counts. Write \(R(d)\)
 for the total number of reduced states of discriminant \(4d\). If all
 cycles avoid the word, both continued-fraction endpoints are
 constrained. Covering the surviving endpoint pairs and bounding close
@@ -233,17 +163,13 @@ argument}\label{the-formalization-changed-the-argument}}
 At P502 the author asked how the written proof could be complete while
 Lean was unfinished. The response at P503 identified both bounds as
 missing formal work. At P505 the author explicitly requested completion.
-Some of the resulting work replaced an argument: where the written root
-count moved a marked vector along a cycle and estimated an area, the
-Lean development reduced integral data by descent and counted finite
-slots (P530, P590). The slots needed a bound on how many input roots
+The written root count moved a marked vector along a cycle and estimated an area. At P530 and P590 the proof session developed a different argument for Lean. It reduced integral data by descent and counted finite slots. The slots needed a bound on how many input roots
 could share one label. A count of available labels alone would have been
 insufficient.
 
 By P808 the program proved \texttt{RootDensityAt\ 16384\ →\ Statement}.
 Its axiom list could be clean even if nobody had proved the premise.
-Asked a second time about completion (P810), the assistant exhibited
-precisely this implication (P811). The coordinator at P813 suggested
+When the author asked again at P810, the assistant showed this implication in its reply at P811. The coordinator at P813 suggested
 expressing the root count through a square-supported convolution, taking
 a limit separately for each discriminant and proving a lower estimate
 uniform over discriminants. The proof session reported the
@@ -251,9 +177,7 @@ fixed-parameter limit at P924 and a residue estimate from nonnegative
 coefficients on a complex disk at P983. Fixing a possible exceptional
 character \emph{before} varying the discriminant allowed one constant
 and one threshold for the whole family. The final type at P1007 carries
-no density parameter. This sequence illustrates a useful human
-intervention: asking to see the type of the strongest theorem exposed
-what a successful compilation had left unresolved.
+no density parameter. Asking for the type of the strongest theorem let the author see which premise still needed a proof.
 
 \hypertarget{what-the-checks-establish}{%
 \section{What the checks establish}\label{what-the-checks-establish}}
@@ -263,25 +187,21 @@ its discrete comparison, a missed word gives \(R(d)^{8192}\le d^{4095}\)
 while the lower bound gives the strict reverse inequality beyond a
 common threshold. The seven project modules compile under Lean 4.33.0.
 After the original session, an independent audit checked the
-correspondence with the natural-number formulation (including truncated
-subtraction), recompiled the modules and replayed the final theorem's
+correspondence with the natural-number formulation, including its use of truncated subtraction, recompiled the modules and replayed the final theorem's
 68,759 dependent declarations in an empty environment. The resulting
 axiom set was \texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound}. The pinned public source and build instructions are
-available {[}4{]}. This later check was outside the offline research and
+\texttt{Quot.sound}. The proof and build instructions are archived together \citep{ren2026}. This later check was outside the offline research and
 its usage accounting.
 
 The comparison with prior work also occurred separately from the
-proof-session derivation. ELMV's equidistribution result implies the
-qualitative two-digit hit: take a small open neighborhood of the
+proof-session derivation. To derive the qualitative two-digit hit from the equidistribution theorem of \citet{einsiedler2012}, take a small open neighborhood of the
 normalized golden-ratio form, whose positive root lies strictly between
 \(3/2\) and \(2\). The first two digits are then one. The present
 argument obtains a hit by counting states that could avoid the word.
 Both routes use arithmetic information about nearby pairs. Thus there is
 a substantive difference of proof strategy alongside a recognizable
 mathematical relationship. A theorem dependency audit tests the former
-at the level of formal imports and proof terms; it cannot determine an
-author's or a model's prior knowledge.
+at the level of formal imports and proof terms. An author's or a model's prior knowledge lies outside the scope of that check.
 
 \hypertarget{resource-accounting}{%
 \section{Resource accounting}\label{resource-accounting}}
@@ -336,9 +256,7 @@ limitations}\label{interpretation-and-limitations}}
 
 Three features appear consequential in this trajectory. First, the
 operator continued to demand the original quantifier after a density-one
-result. Second, concrete mathematical suggestions moved across a context
-boundary; several of the most productive inputs were detailed proposed
-lemmas rather than general encouragement. Third, the project kept finite
+result. Second, the coordinator supplied specific lemmas that the proof session could test. Third, the project kept finite
 evidence, a written proof, a conditional Lean implication and an
 unconditional theorem distinguishable. This last distinction allowed the
 human to direct substantial work to an obligation that a compilation
@@ -353,44 +271,14 @@ can be inferred. A prospective replication could separate problem
 selection from mathematical steering, preserve the exact materials
 visible to each context and log each proposed lemma before verification.
 That design would make stronger claims about independence and
-attribution testable. Here the durable result is a specific one: a
-researcher and coordinated model sessions carried a search from partial
+attribution testable. In this case a researcher and coordinated model sessions carried a search from partial
 constructions to a separately checkable, unconditional proof, with a
 record of where crucial mathematical input entered and where
 verification still failed.
 
-\hypertarget{sources-and-artifacts}{%
-\section{Sources and artifacts}\label{sources-and-artifacts}}
+\reinacknowledgments{The author thanks GPT-6.2 Astra for assistance with proof search, Lean formalization, and drafting this case study. The interaction record documents its contributions to individual steps.}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Thomas Bloom, \href{https://www.erdosproblems.com/1148}{Erdős Problem
-  1148 and discussion}.
-\item
-  Przemyslaw Chojecki,
-  \href{https://www.ulam.ai/research/erdos1148-full.pdf}{Bounded
-  Representations by \(x^2+y^2-z^2\)}, 16 March 2026.
-\item
-  M. Einsiedler, E. Lindenstrauss, P. Michel and A. Venkatesh,
-  \href{https://doi.org/10.4171/LEM/58-3-2}{The distribution of closed
-  geodesics on the modular surface, and Duke's theorem}, 2012. See also
-  the
-  \href{https://github.com/plby/lean-proofs/blob/1268917deaaaa0d674f651287027baa26cea9920/src/latest/ErdosProblems/Erdos1148.lean\#L238}{public
-  unconditional Lean formalization}.
-\item
-  T. Ren,
-  \href{https://github.com/tempest2023/erdos-1148/tree/85598c834e6d1a2de10160a039a8f4bb27252741}{pinned
-  proof, mathematical manuscript and build instructions}. The T3 message
-  positions cited above index the author's local interaction record. The
-  turn-level ledger accompanies this paper; the private conversation is
-  not part of the public proof repository.
-\end{enumerate}
-
-\textbf{Author disclosure.} GPT-6.2 Astra assisted with the mathematical
-investigation, Lean implementation and drafting of this retrospective.
-The interaction record supplies the basis for the attribution of
-individual steps above.
+\bibliographystyle{case-study/acl_natbib}
+\bibliography{case-study/references}
 
 \end{document}
