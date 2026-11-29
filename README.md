@@ -17,4 +17,6 @@ The first command fetches the compiled libraries used by this proof. Once the de
 
 ## Build the paper
 
-With XeLaTeX and the packages listed in the preamble installed, run `xelatex -halt-on-error paper.tex` twice from the repository root to generate `paper.pdf`. The scripts [window_scan.py](window_scan.py) and [cf_scan.py](cf_scan.py) reproduce the finite enumerations described in the paper.
+The paper uses the single-column [Rein Protocol Foundation template](https://github.com/rein-protocol-foundation/rein-paper-template/tree/1a202189cda1ca1f81f0abd0d7b49ee7b4ef0a73). The class and Foundation mark are included. See the template’s [provenance notes](https://github.com/rein-protocol-foundation/rein-paper-template/blob/1a202189cda1ca1f81f0abd0d7b49ee7b4ef0a73/PROVENANCE.md).
+
+With a full TeX Live installation, run `pdflatex -halt-on-error paper.tex` twice from the repository root to generate `paper.pdf`. The scripts [window_scan.py](window_scan.py) and [cf_scan.py](cf_scan.py) reproduce the finite enumerations described in the paper.

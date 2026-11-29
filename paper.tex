@@ -1,21 +1,17 @@
-% !TeX program = xelatex
-% Compile twice with XeLaTeX and a local TeX Live distribution.
-\documentclass[a4paper,11pt]{article}
-\usepackage{fontspec}
-\usepackage{adjustbox}
+% !TeX program = pdflatex
+\documentclass[singlecolumn]{reinpaper}
 \usepackage[english]{babel}
-\usepackage[hmargin=24mm,vmargin=23mm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tabularx,array}
-\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Bounded Representations by Three Signed Squares and the Continued Fractions of Real Quadratic Forms}}
+\usepackage{adjustbox}
 \setlength{\emergencystretch}{2em}
-\setlength{\parskip}{0.16em}
-\setlength{\parindent}{1.25em}
 \renewcommand{\arraystretch}{1.25}
-\raggedbottom
 \title{Bounded Representations by Three Signed Squares and the Continued Fractions of Real Quadratic Forms}
-\author{}
-\date{}
+\author{Tao REN}
+\reinaffiliation{AI Research, Rein Protocol Foundation}
+\reinemails{\href{mailto:tempest.ren@rein-protocol.org}{tempest.ren@rein-protocol.org}}
+\reinshorttitle{Bounded Representations by Three Signed Squares}
+\reintrack{Number theory}
+\reinstatus{PREPRINT}
+\reingithub{https://github.com/tempest2023/erdos-1148}
 \begin{document}
 \maketitle
 
@@ -98,7 +94,7 @@ In \texttt{Erdos1148.lean}, \texttt{floor\_\allowbreak{}construction} and \textt
 Write \(Q=x^2+y^2-z^2\) and \(B=\sqrt n\). By Theorem 1 it suffices to consider \(n\equiv2,3\pmod4\). In particular, squares and multiples of four are covered. Set \(X=x/B,\ T=(y-z)/B,\ V=(y+z)/B\) and take
 \[
  b(t)=\begin{cases}\exp(1-1/(1-t^2)),&|t|<1,\\0,&|t|\ge1,\end{cases}
- \quad f(X)=b(100(X-0.75)),\qquad g(T)=b(100(T-0.50)).
+ \; f(X)=b(100(X-0.75)),\; g(T)=b(100(T-0.50)).
 \]
 On the surface, \(V=(1-X^2)/T\). Where \(fg>0\), we have \(0.74<X<0.76,\ 0.49<T<0.51\) and hence \(0.82<V<0.93\). The coordinates \(Y=(V+T)/2,\ Z=(V-T)/2\) are strictly inside the cube. To obtain a smooth compactly supported ambient weight, multiply by \(h(V)\), with \(h\) identically one on \([0.82,0.93]\) and supported in \((0.80,0.95)\). Such a cutoff is obtained by convolving the indicator of a slightly larger interval with a normalized smooth bump of small support. The resulting weight \(w\) has value one at \((X,Y,Z)=(12,11,3)/16\). A change of variables gives the real density
 \[
@@ -1148,4 +1144,5 @@ Since \(2\varepsilon=1/65536\), substituting these \(c,D\) in Section 19 gives, 
 In \textbf{Erdos1148Proof.lean}, \textbf{uniform\_\allowbreak{}quadratic\_\allowbreak{}lower} completes the dichotomy of Section 20.3 and \textbf{erdos1148} proves the original assertion. The same file checks the proof term once more against the expanded type with integer quantifiers.
 
 Run \textbf{python3 check\_\allowbreak{}lean.py} in the project directory to recompile the seven modules offline and replay their kernel checks. Verification used Lean 4.33.0 and mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d. Reproduction on another machine requires the same Lean version and compiled mathlib dependencies. Set LEAN\_\allowbreak{}BIN to the local Lean executable and LEAN\_\allowbreak{}PATH to the compiled library directories. The compilation log, source SHA-256 hashes and axiom audit are in lean-check.txt.
+\reinacknowledgments{The author used GPT 6.2 Astra to explore proof strategies, develop the Lean formalization, and prepare the manuscript.}
 \end{document}
