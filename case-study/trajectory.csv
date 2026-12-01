@@ -1,0 +1,18 @@
+turn,initiating_sender,intervention,work,reported_result,remaining_question,start_utc,end_utc,elapsed_seconds,responses,total_tokens
+1,coordinator,Commission,Fix the largest square,Covers three quarters,Decide whether other choices cover the rest,2026-11-27T02:56:46.866Z,2026-11-27T03:00:36.015Z,229.149,13,430558
+2,coordinator,Continue,Vary the square,Exceptions have density zero,Infinitely many exceptions remain possible,2026-11-27T03:06:44.438Z,2026-11-27T03:09:25.356Z,160.918,7,313064
+3,me,Check prior exposure,Ask about remembered solutions,Model reports no reliable recall,Self-report cannot establish independence,2026-11-27T03:15:59.613Z,2026-11-27T03:16:04.691Z,5.078,1,48563
+4,coordinator,Redirect,Test a local counting region,A valid example falls outside it,Broaden what counts as a hit,2026-11-27T03:39:05.974Z,2026-11-27T03:43:08.384Z,242.410,9,494178
+5,coordinator,Test a proposed reduction,Group by square class,Reduce to squarefree cases,Remaining family still infinite,2026-11-27T05:22:03.461Z,2026-11-27T05:30:03.044Z,479.583,27,1947738
+6,me,Continue from the gap,Try a restricted class of forms,Identify an obstruction,One class cannot certify the full target,2026-11-27T05:49:58.340Z,2026-11-27T05:57:40.701Z,462.361,13,1234146
+7,coordinator,Send and refine tests,Test a wider search window,Equivalent criterion for the remaining target,Equivalence leaves existence open,2026-11-27T06:03:12.804Z,2026-11-27T06:14:55.170Z,702.366,28,3389773
+8,me,Inspect resources,Read token account,Interim usage report,No mathematical claim requested,2026-11-27T07:14:56.861Z,2026-11-27T07:15:22.114Z,25.253,3,445609
+9,me,Continue,Test prime families,Prove a pointwise prime-family result,Other families remain,2026-11-27T07:52:26.294Z,2026-11-27T08:08:10.056Z,943.762,33,6456976
+10,coordinator,Broaden the route,Test a lifting construction and region,Obtain a sufficient geometric condition,Show the region is reached,2026-11-27T08:15:52.961Z,2026-11-27T08:24:01.480Z,488.519,10,2254861
+11,coordinator,Send a sufficient pattern,Check a two-digit pattern,Certify a restricted family; test converse,Force a hit for all large parameters,2026-11-27T21:31:19.522Z,2026-11-27T21:49:14.047Z,1074.525,38,3831643
+12,me,Continue,Compare two counts for the same parameter,Full paper argument reported,Two estimates still need machine proofs,2026-11-27T22:36:43.789Z,2026-11-28T00:56:51.903Z,8408.114,43,6432277
+13,me,Ask what remains,Explain the two missing estimates,Map paper steps to checked steps,Implement the bounds,2026-11-28T08:42:01.322Z,2026-11-28T08:42:21.553Z,20.231,1,171894
+14,me,Request formal completion,Replace counting steps with finite arguments,Upper bound proved; one density premise left,Uniform estimate across the family,2026-11-28T08:43:04.120Z,2026-11-28T09:49:18.871Z,3974.751,195,31345373
+15,me,Ask again about scope,Explain the remaining premise,Name the uniform estimate and its role,Supply a proof adequate for the final target,2026-11-28T22:00:37.673Z,2026-11-28T22:00:58.884Z,21.211,1,70827
+16,coordinator,Send analytic route,Implement uniform estimate,Unconditional theorem reported and checked,Confirm artifacts requested,2026-11-28T22:19:11.489Z,2026-11-28T22:59:09.167Z,2397.678,165,23663041
+17,me,Confirm delivery,Recheck code and typeset manuscript,Checked theorem and typeset paper delivered,Analysis boundary,2026-11-28T23:01:35.259Z,2026-11-28T23:05:09.108Z,213.849,19,2918188
